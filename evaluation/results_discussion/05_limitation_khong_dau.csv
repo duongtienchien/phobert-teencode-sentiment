@@ -1,0 +1,6 @@
+﻿model,macro_f1_mean,macro_f1_std,acc_mean,f1_neg_mean,f1_neu_mean,f1_pos_mean
+Baseline,0.6595673347259069,0.015277189150215423,0.6763392857142857,0.7459624809499271,0.6314417606420807,0.6012977625857127
+Proposed,0.6713494105018042,0.014637765620631234,0.6837797619047619,0.7433010956410507,0.6682700889969021,0.6024770468674595
+
+ghi_chu
+"Tap khong_dau: ca 2 mo hinh deu giam manh Macro-F1 xuong ~0.66 (so voi ~0.85 tren test). Proposed chi cai thien nhe (+0.012). Ly do: TeencodeNormalizer khong phuc hoi dau thanh, PhoBERT chua duoc fine-tune tren van ban khong dau. Han che nay can module khoi phuc dau thanh (diacritic restoration) truoc khi chay normalizer."
