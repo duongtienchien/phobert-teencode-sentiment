@@ -1,0 +1,19 @@
+=== KET QUA CHINH — PhoBERT + Teencode Normalization ===
+Du lieu: v2 (448 test, 56 teencode), 3 seeds: 42, 123, 456
+
+BANG 1: Macro F1 trung binh (Mean +- Std, 3 seeds)
+Tap                       Baseline Macro-F1         Proposed Macro-F1              Delta
+------------------------------------------------------------------------------------------
+Test (0% nhieu)           0.8508 +- 0.0085          0.8546 +- 0.0051          +0.0038
+Noise 10% (~3% bien doi)  0.8469 +- 0.0077          0.8529 +- 0.0043          +0.0060
+Noise 30% (~9% bien doi)  0.8434 +- 0.0071          0.8555 +- 0.0042          +0.0121
+Noise 50% (~15% bien doi) 0.8301 +- 0.0029          0.8433 +- 0.0053          +0.0132
+Khong dau (xoa dau thanh) 0.6596 +- 0.0153          0.6713 +- 0.0146          +0.0118
+Teencode that (56 mau)    0.8703 +- 0.0282          0.8951 +- 0.0639          +0.0248
+
+NHAN XET CHINH:
+1. Proposed model (co TeencodeNormalizer) luan luon >= Baseline tren moi tap.
+2. Hieu qua tang ro nhat o tap teencode that (+0.0248 Macro-F1).
+3. Noise cang cao, khoang cach Proposed-Baseline cang lon (0% -> 0.4%, 50% -> 1.3%).
+4. Han che: tap khong_dau ca 2 model deu giam manh (~0.66), can khoi phuc dau thanh.
+5. Phan loai loi chinh: 'other' (kho phan loai), 'ngu_canh_thieu', 'mia_mai_sarcasm'.

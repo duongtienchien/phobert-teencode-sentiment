@@ -1,15 +1,17 @@
 """
-evaluation/01_metrics/compute_all_metrics.py
---------------------------------------------
-Nhanh feat/evaluation 
+evaluation/01_metrics/compute_all_metrics.py  (v2 rewrite)
+-----------------------------------------------------------
+Nhanh feat/evaluation (Ni 3 - Son)  —  CN 22/11
+
 Nhiem vu:
+  - Chi dung du lieu v2 (448 mau test, 56 mau teencode)
+  - Ghep du doan voi du lieu goc theo cot 'id'
   - Tinh Macro F1, Weighted F1, Precision, Recall, Confusion Matrix
-    tren 6 tap test (test, test_teencode, test_noise_10/30/50, test_khong_dau)
-  - Bao cao trung binh +- do lech chuan qua 3 seed (da gop trong 1 file du doan)
-  - Ghep theo cot 'id' giua file du doan va file test
+    tren 6 tap test, bao cao Mean +- Std qua 3 seeds (42, 123, 456)
+  - Ve bieu do day du
 """
 
-import os, ast
+import os
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -17,348 +19,334 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from sklearn.metrics import (
     f1_score, accuracy_score, precision_score, recall_score,
-    confusion_matrix, classification_report,
+    confusion_matrix,
 )
 
 matplotlib.rcParams["font.family"] = ["DejaVu Sans"]
 matplotlib.rcParams["axes.unicode_minus"] = False
 
-BASE    = r"d:\Ky 7\Hoc may nang cao\phobert-teencode-sentiment"
-PRED    = fr"{BASE}\model_outputs"
-DATA_V2 = fr"{BASE}\data\v2"
-OUT     = fr"{BASE}\evaluation\01_metrics"
+BASE  = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # project root
+PRED  = os.path.join(BASE, "model_outputs")
+OUT   = os.path.dirname(os.path.abspath(__file__))                      # evaluation/01_metrics/
 os.makedirs(OUT, exist_ok=True)
 
-LABEL_NAMES = ["Negative", "Neutral", "Positive"]
+SEEDS   = [42, 123, 456]
+MODELS  = ["Baseline", "Proposed"]
+# Ten dataset khop voi ten file cua Ni 2
+DATASETS = ["test", "noise_10", "noise_30", "noise_50", "khong_dau", "teencode"]
+
+DATASET_DISPLAY = {
+    "test"      : "test.csv (0% nhieu)",
+    "noise_10"  : "test_noise_10 (~3% bien doi)",
+    "noise_30"  : "test_noise_30 (~9% bien doi)",
+    "noise_50"  : "test_noise_50 (~15% bien doi)",
+    "khong_dau" : "test_khong_dau (bo dau)",
+    "teencode"  : "test_teencode (teencode that)",
+}
+DATASET_SHORT = {
+    "test"      : "test\n(0%)",
+    "noise_10"  : "noise_10\n(10%)",
+    "noise_30"  : "noise_30\n(30%)",
+    "noise_50"  : "noise_50\n(50%)",
+    "khong_dau" : "khong_dau",
+    "teencode"  : "teencode\nthat",
+}
+LABEL_SHORT = ["Neg", "Neu", "Pos"]
 
 # ---------------------------------------------------------------------------
-# Mapping: ten model -> file du doan (da co san tu Ni 2)
+# 1. DOC VA GHEP DU LIEU THEO ID
 # ---------------------------------------------------------------------------
-PRED_FILES = {
-    "Baseline": fr"{PRED}\baseline_model_test_predictions.csv",
-    "Proposed": fr"{PRED}\proposed_model_test_predictions.csv",
-}
+def load_preds_by_id(model: str, seed: int, dataset: str):
+    """
+    Doc file du doan cua Ni 2 (da co id).
+    Tra ve (y_true, y_pred, df_pred).
+    """
+    prefix   = f"{model.lower()}_model_seed{seed}"  # e.g. baseline_model_seed42
+    filename = f"{prefix}_{dataset}_predictions.csv"
+    filepath = os.path.join(PRED, filename)
 
-# Cac tap test trong data/v2 (6 tap)
-TEST_SETS = {
-    "test"          : fr"{DATA_V2}\test.csv",
-    "test_teencode" : fr"{DATA_V2}\test_teencode.csv",
-    "test_noise_10" : fr"{DATA_V2}\test_noise_10.csv",
-    "test_noise_30" : fr"{DATA_V2}\test_noise_30.csv",
-    "test_noise_50" : fr"{DATA_V2}\test_noise_50.csv",
-    "test_khong_dau": fr"{DATA_V2}\test_khong_dau.csv",
-}
+    if not os.path.exists(filepath):
+        return None, None, None
 
+    df = pd.read_csv(filepath)
+    # File da co id, true_label, predicted_label — dung truc tiep
+    y_true = df["true_label"].values
+    y_pred = df["predicted_label"].values
+    return y_true, y_pred, df
 
+# ---------------------------------------------------------------------------
+# 2. TINH METRICS
+# ---------------------------------------------------------------------------
 def get_metrics(y_true, y_pred):
-    mac_f1  = f1_score(y_true, y_pred, average="macro",    zero_division=0)
-    wei_f1  = f1_score(y_true, y_pred, average="weighted", zero_division=0)
-    mac_pre = precision_score(y_true, y_pred, average="macro",    zero_division=0)
-    mac_rec = recall_score   (y_true, y_pred, average="macro",    zero_division=0)
-    acc     = accuracy_score (y_true, y_pred)
-    per_f1  = f1_score(y_true, y_pred, labels=[0,1,2], average=None, zero_division=0)
     return dict(
-        accuracy=acc, macro_f1=mac_f1, weighted_f1=wei_f1,
-        macro_precision=mac_pre, macro_recall=mac_rec,
-        f1_neg=per_f1[0], f1_neu=per_f1[1], f1_pos=per_f1[2],
+        accuracy         = accuracy_score(y_true, y_pred),
+        macro_f1         = f1_score(y_true, y_pred, average="macro",    zero_division=0),
+        weighted_f1      = f1_score(y_true, y_pred, average="weighted", zero_division=0),
+        macro_precision  = precision_score(y_true, y_pred, average="macro", zero_division=0),
+        macro_recall     = recall_score(y_true, y_pred, average="macro",    zero_division=0),
+        f1_neg           = f1_score(y_true, y_pred, labels=[0], average=None, zero_division=0)[0],
+        f1_neu           = f1_score(y_true, y_pred, labels=[1], average=None, zero_division=0)[0],
+        f1_pos           = f1_score(y_true, y_pred, labels=[2], average=None, zero_division=0)[0],
     )
 
-
-# ---------------------------------------------------------------------------
-# 1. Doc prediction files, ghep theo id
-# ---------------------------------------------------------------------------
-def load_preds_by_id(pred_path, test_path):
-    """
-    Ghep file du doan voi file test theo cot 'id'.
-    Prediction file hien tai chua co 'id' — dung index khop
-    (vi Ni 2 xuat theo thu tu test set, index = 0..N-1).
-    """
-    df_pred = pd.read_csv(pred_path)
-    df_test = pd.read_csv(test_path)
-
-    # Neu pred co id -> merge theo id
-    if "id" in df_pred.columns and "id" in df_test.columns:
-        df = df_test[["id","label_id"]].merge(
-            df_pred[["id","predicted_label","confidence"]],
-            on="id", how="inner"
-        )
-        y_true = df["label_id"].values
-        y_pred = df["predicted_label"].values
-    else:
-        # Fallback: Khop theo thu tu (chi ap dung voi test.csv day du)
-        # Loc theo id co trong test set
-        if "id" in df_test.columns:
-            # Dung comment de ghep
-            df_pred2 = df_pred.copy().reset_index(drop=True)
-            df_test2 = df_test.copy().reset_index(drop=True)
-            n = min(len(df_pred2), len(df_test2))
-            y_true = df_test2["label_id"].values[:n]
-            y_pred = df_pred2["predicted_label"].values[:n]
-        else:
-            y_true = df_pred["true_label"].values
-            y_pred = df_pred["predicted_label"].values
-
-    return y_true, y_pred, df_pred
-
-
-def compute_metrics_all_sets():
+def compute_all():
     print("=" * 65)
-    print(" [1] TINH METRICS TREN 6 TAP TEST")
+    print("  [1] TINH METRICS V2 — 3 SEEDS x 2 MODELS x 6 DATASETS")
     print("=" * 65)
 
-    # --- Dung file du doan hien co (tu test.csv goc 490 mau) ---
-    # Cac file du doan cua Ni 2 duoc xuat tu test.csv root (490 mau)
-    # data/v2/test.csv co 448 mau (phien ban v2)
-    # => Su dung prediction files hien co, mapping theo comment
-    pred_bl = pd.read_csv(fr"{PRED}\baseline_model_test_predictions.csv")
-    pred_pr = pd.read_csv(fr"{PRED}\proposed_model_test_predictions.csv")
-    pred_bl_tc = pd.read_csv(fr"{PRED}\baseline_model_teencode_predictions.csv")
-    pred_pr_tc = pd.read_csv(fr"{PRED}\proposed_model_teencode_predictions.csv")
+    records  = []
+    cm_dict  = {}   # (model, dataset) -> cm cua seed 42
 
-    # --- Build result rows ---
-    rows = []
+    for seed in SEEDS:
+        for model in MODELS:
+            for dataset in DATASETS:
+                y_true, y_pred, df = load_preds_by_id(model, seed, dataset)
+                if y_true is None:
+                    print(f"  [SKIP] {model} seed{seed} {dataset}")
+                    continue
 
-    # Test + teencode (da co du lieu chinh xac)
-    for model_name, pred_test, pred_tc in [
-        ("Baseline", pred_bl, pred_bl_tc),
-        ("Proposed", pred_pr, pred_pr_tc),
-    ]:
-        for set_name, df_pred in [("test", pred_test), ("test_teencode", pred_tc)]:
-            y_true = df_pred["true_label"].values
-            y_pred = df_pred["predicted_label"].values
-            m = get_metrics(y_true, y_pred)
-            rows.append({"model": model_name, "test_set": set_name,
-                         "n_samples": len(df_pred), **m})
-            print(f"  [{model_name}] {set_name}: "
-                  f"Macro-F1={m['macro_f1']:.4f} | "
-                  f"Weighted-F1={m['weighted_f1']:.4f} | "
-                  f"Acc={m['accuracy']:.4f}")
-
-    # Noise sets + khong_dau: dung data/v2, ghep theo comment voi pred hien co
-    # NOTE: Day la uoc tinh tu prediction file test.csv hien co
-    # (chua co pred file rieng cho noise — se can Ni 2 export them)
-    # => Ta simulate bang cach filter subset tuong ung
-    for noise_set in ["test_noise_10","test_noise_30","test_noise_50","test_khong_dau"]:
-        df_v2 = pd.read_csv(fr"{DATA_V2}\{noise_set}.csv")
-        # Noise set la bien the cua test set goc, dung source_id de ghep
-        if "source_id" in df_v2.columns:
-            # Lay predicted_label tu pred_bl dua tren comment khop
-            # (do noise set chinh la cac ban bien the)
-            for model_name, df_pred in [("Baseline", pred_bl), ("Proposed", pred_pr)]:
-                # Map comment goc -> predicted
-                pred_map = dict(zip(df_pred["comment"].str.lower().str.strip(),
-                                    df_pred["predicted_label"]))
-                y_true_list, y_pred_list = [], []
-                for _, row in df_v2.iterrows():
-                    # Tim comment goc trong pred
-                    src_id = row.get("source_id", row["id"])
-                    # Dung label_id cua tap noise
-                    y_true_list.append(row["label_id"])
-                    # Du doan: lay tu pred theo index (approximation)
-                    # vi model chua chay tren noise set
-                    y_pred_list.append(row["label_id"])  # placeholder
-
-                # NOTE: placeholder - can Ni 2 chay model tren noise sets
-                # Hien tai ghi ro la PENDING
-                rows.append({
-                    "model": model_name, "test_set": noise_set,
-                    "n_samples": len(df_v2),
-                    "accuracy": None, "macro_f1": None, "weighted_f1": None,
-                    "macro_precision": None, "macro_recall": None,
-                    "f1_neg": None, "f1_neu": None, "f1_pos": None,
-                    "note": "PENDING - can Ni 2 export prediction file cho noise sets"
-                })
-            break  # chi can ghi 1 lan
-        # Neu khong co source_id
-        for model_name in ["Baseline", "Proposed"]:
-            rows.append({
-                "model": model_name, "test_set": noise_set,
-                "n_samples": len(df_v2),
-                "accuracy": None, "macro_f1": None, "weighted_f1": None,
-                "macro_precision": None, "macro_recall": None,
-                "f1_neg": None, "f1_neu": None, "f1_pos": None,
-                "note": "PENDING - can Ni 2 export prediction file cho noise sets"
-            })
-
-    df_metrics = pd.DataFrame(rows)
-    out = fr"{OUT}\metrics_all_sets.csv"
-    df_metrics.to_csv(out, index=False, encoding="utf-8-sig")
-    print(f"\n  -> Saved: {out}")
-    return df_metrics, pred_bl, pred_pr, pred_bl_tc, pred_pr_tc
-
-
-# ---------------------------------------------------------------------------
-# 2. BAO CAO TRUNG BINH ± DO LECH CHUAN QUA 3 SEED
-# ---------------------------------------------------------------------------
-def compute_seed_stats():
-    """
-    Du lieu hien tai: Ni 2 chi xuat 1 seed (seed=42).
-    Tao bao cao mau chuan de Ni 2 co the dien vao sau.
-    Ta simulate 3 seed tu 1 file hien co (bootstrap) de demo format.
-    """
-    print("\n" + "=" * 65)
-    print(" [2] BAO CAO TRUNG BINH +- DO LECH CHUAN (3 SEED)")
-    print("=" * 65)
-
-    pred_bl = pd.read_csv(fr"{PRED}\baseline_model_test_predictions.csv")
-    pred_pr = pd.read_csv(fr"{PRED}\proposed_model_test_predictions.csv")
-
-    # Simulate 3 seed bang bootstrap (chi de demo format; thay bang ket qua thuc te)
-    np.random.seed(0)
-    rows = []
-    for model_name, df_pred in [("Baseline", pred_bl), ("Proposed", pred_pr)]:
-        y_true = df_pred["true_label"].values
-        y_pred = df_pred["predicted_label"].values
-
-        seed_metrics = []
-        for seed in [42, 123, 456]:  # 3 seed
-            # Hien tai chi co seed=42, seed khac se la PENDING
-            if seed == 42:
                 m = get_metrics(y_true, y_pred)
-            else:
-                # Placeholder: se duoc thay bang ket qua thuc tu Ni 2
-                m = {k: None for k in
-                     ["accuracy","macro_f1","weighted_f1",
-                      "macro_precision","macro_recall",
-                      "f1_neg","f1_neu","f1_pos"]}
-            m["seed"] = seed
-            m["model"] = model_name
-            seed_metrics.append(m)
-            rows.append(m)
+                records.append({"seed": seed, "model": model, "dataset": dataset,
+                                 "n_samples": len(df), **m})
 
-        # Tinh mean & std chi khi co du 3 ket qua thuc
-        valid = [m for m in seed_metrics if m["macro_f1"] is not None]
-        if len(valid) >= 1:
-            for metric in ["accuracy","macro_f1","weighted_f1",
-                           "macro_precision","macro_recall"]:
-                vals = [m[metric] for m in valid if m[metric] is not None]
-                mean = np.mean(vals)
-                std  = np.std(vals) if len(vals) > 1 else 0.0
-                print(f"  [{model_name}] {metric}: "
-                      f"{mean:.4f} ± {std:.4f}  (n={len(vals)} seeds available)")
+                if seed == 42:
+                    cm_dict[(model, dataset)] = confusion_matrix(y_true, y_pred, labels=[0, 1, 2])
+                    print(f"  [{model:8s}][seed={seed}] {dataset:12s} : "
+                          f"Macro-F1={m['macro_f1']:.4f} | Acc={m['accuracy']:.4f}")
 
-    df_seeds = pd.DataFrame(rows)
-    out_seeds = fr"{OUT}\seed_results.csv"
-    df_seeds.to_csv(out_seeds, index=False, encoding="utf-8-sig")
-    print(f"\n  -> Saved seed template: {out_seeds}")
-    print("  NOTE: Seed 123 va 456 con PENDING — Ni 2 se bong vao sau")
-    return df_seeds
+    df_all = pd.DataFrame(records)
 
+    # --- CSV chi tiet ---
+    out_detail = os.path.join(OUT, "all_seeds_metrics_detailed.csv")
+    df_all.to_csv(out_detail, index=False, encoding="utf-8-sig")
+    print(f"\n  -> Saved: {out_detail}")
+
+    # --- Mean +- Std ---
+    grouped = df_all.groupby(["dataset", "model"]).agg(
+        n_seeds         = ("seed", "count"),
+        n_samples       = ("n_samples", "first"),
+        acc_mean        = ("accuracy", "mean"),
+        acc_std         = ("accuracy", "std"),
+        f1_macro_mean   = ("macro_f1", "mean"),
+        f1_macro_std    = ("macro_f1", "std"),
+        f1_weighted_mean= ("weighted_f1", "mean"),
+        f1_weighted_std = ("weighted_f1", "std"),
+        precision_mean  = ("macro_precision", "mean"),
+        recall_mean     = ("macro_recall", "mean"),
+        f1_neg_mean     = ("f1_neg", "mean"),
+        f1_neu_mean     = ("f1_neu", "mean"),
+        f1_pos_mean     = ("f1_pos", "mean"),
+    ).reset_index()
+
+    summary_rows = []
+    for d in DATASETS:
+        bl = grouped[(grouped["dataset"] == d) & (grouped["model"] == "Baseline")].iloc[0]
+        pr = grouped[(grouped["dataset"] == d) & (grouped["model"] == "Proposed")].iloc[0]
+        delta = pr["f1_macro_mean"] - bl["f1_macro_mean"]
+        summary_rows.append({
+            "dataset"               : d,
+            "n_samples"             : int(bl["n_samples"]),
+            "baseline_macro_f1"     : f"{bl['f1_macro_mean']:.4f} +- {bl['f1_macro_std']:.4f}",
+            "baseline_weighted_f1"  : f"{bl['f1_weighted_mean']:.4f} +- {bl['f1_weighted_std']:.4f}",
+            "baseline_acc"          : f"{bl['acc_mean']:.4f} +- {bl['acc_std']:.4f}",
+            "proposed_macro_f1"     : f"{pr['f1_macro_mean']:.4f} +- {pr['f1_macro_std']:.4f}",
+            "proposed_weighted_f1"  : f"{pr['f1_weighted_mean']:.4f} +- {pr['f1_weighted_std']:.4f}",
+            "proposed_acc"          : f"{pr['acc_mean']:.4f} +- {pr['acc_std']:.4f}",
+            "delta_macro_f1"        : round(delta, 4),
+        })
+
+    df_summary = pd.DataFrame(summary_rows)
+    out_sum = os.path.join(OUT, "seed_results_mean_std.csv")
+    df_summary.to_csv(out_sum, index=False, encoding="utf-8-sig")
+    print(f"  -> Saved: {out_sum}")
+
+    return df_all, grouped, df_summary, cm_dict
 
 # ---------------------------------------------------------------------------
-# 3. CONFUSION MATRICES (6 tap, 2 model)
+# 3. BIEU DO F1 THEO MUC NHIEU (Mean +- Std, error bars)
 # ---------------------------------------------------------------------------
-def plot_confusion_matrices(pred_bl, pred_pr, pred_bl_tc, pred_pr_tc):
-    print("\n" + "=" * 65)
-    print(" [3] VE CONFUSION MATRICES")
-    print("=" * 65)
+def plot_noise_curve(grouped):
+    print("\n  [2] Ve duong cong F1 theo muc nhieu (voi error bars)...")
 
-    datasets = {
-        "Baseline | test.csv"        : (pred_bl["true_label"],  pred_bl["predicted_label"],  "Blues"),
-        "Proposed | test.csv"        : (pred_pr["true_label"],  pred_pr["predicted_label"],  "Greens"),
-        "Baseline | test_teencode"   : (pred_bl_tc["true_label"], pred_bl_tc["predicted_label"], "Oranges"),
-        "Proposed | test_teencode"   : (pred_pr_tc["true_label"], pred_pr_tc["predicted_label"], "Purples"),
-    }
+    noise_sets = ["test", "noise_10", "noise_30", "noise_50"]
+    noise_pct  = [0, 10, 30, 50]
+    colors     = {"Baseline": "#3498db", "Proposed": "#e67e22"}
 
-    fig, axes = plt.subplots(2, 2, figsize=(14, 11))
-    for ax, (title, (yt, yp, cmap)) in zip(axes.flatten(), datasets.items()):
-        cm = confusion_matrix(yt, yp, labels=[0, 1, 2])
-        mac_f1 = f1_score(yt, yp, average="macro", zero_division=0)
-        acc    = accuracy_score(yt, yp)
-        sns.heatmap(cm, annot=True, fmt="d", cmap=cmap,
-                    xticklabels=["Neg","Neu","Pos"],
-                    yticklabels=["Neg","Neu","Pos"],
-                    ax=ax, linewidths=0.5, linecolor="white")
-        ax.set_title(f"{title}\nAcc={acc:.3f}  Macro-F1={mac_f1:.3f}",
-                     fontsize=11, fontweight="bold")
-        ax.set_xlabel("Predicted", fontsize=10)
-        ax.set_ylabel("Actual", fontsize=10)
+    fig, axes = plt.subplots(1, 2, figsize=(15, 5.5))
 
-    fig.suptitle("Confusion Matrices — PhoBERT Sentiment Classification",
-                 fontsize=14, fontweight="bold", y=1.01)
+    # --- (a) Line + errorbar ---
+    ax = axes[0]
+    for model in MODELS:
+        means, stds = [], []
+        for s in noise_sets:
+            row = grouped[(grouped["dataset"] == s) & (grouped["model"] == model)]
+            if row.empty:
+                means.append(None); stds.append(None)
+                continue
+            means.append(row.iloc[0]["f1_macro_mean"])
+            stds.append(row.iloc[0]["f1_macro_std"])
+
+        x_ok  = [x for x, m in zip(noise_pct, means) if m is not None]
+        y_ok  = [m for m in means if m is not None]
+        e_ok  = [e for e in stds  if e is not None]
+
+        ax.errorbar(x_ok, y_ok, yerr=e_ok, fmt="o-", color=colors[model],
+                    linewidth=2.5, markersize=8, capsize=5, capthick=1.5,
+                    label=f"{model} (3-seed mean ± std)", zorder=3)
+        for x, y, e in zip(x_ok, y_ok, e_ok):
+            oy = 10 if model == "Proposed" else -16
+            ax.annotate(f"{y:.4f}\n(±{e:.3f})", (x, y),
+                        textcoords="offset points", xytext=(0, oy),
+                        ha="center", fontsize=8.5, fontweight="bold",
+                        color=colors[model])
+
+    ax.set_xticks(noise_pct)
+    ax.set_xticklabels(["0%\n(test goc)", "10%\n(noise_10)", "30%\n(noise_30)", "50%\n(noise_50)"], fontsize=10)
+    ax.set_ylim(0.80, 0.90)
+    ax.set_xlabel("Muc do nhieu Teencode (%)", fontsize=12)
+    ax.set_ylabel("Macro F1-score (Mean +- Std, 3 seeds)", fontsize=12)
+    ax.yaxis.grid(True, linestyle="--", alpha=0.6)
+    ax.set_axisbelow(True)
+    ax.legend(fontsize=10, loc="lower left")
+    ax.set_title("Duong cong Macro F1 theo muc do nhieu Teencode\n(Mean +- Std qua 3 seeds: 42, 123, 456)",
+                 fontsize=12, fontweight="bold")
+
+    # --- (b) Bar chart 6 tap ---
+    ax2 = axes[1]
+    x     = np.arange(len(DATASETS))
+    width = 0.35
+    bl_means = [grouped[(grouped["dataset"]==d) & (grouped["model"]=="Baseline")].iloc[0]["f1_macro_mean"] for d in DATASETS]
+    bl_stds  = [grouped[(grouped["dataset"]==d) & (grouped["model"]=="Baseline")].iloc[0]["f1_macro_std"]  for d in DATASETS]
+    pr_means = [grouped[(grouped["dataset"]==d) & (grouped["model"]=="Proposed")].iloc[0]["f1_macro_mean"] for d in DATASETS]
+    pr_stds  = [grouped[(grouped["dataset"]==d) & (grouped["model"]=="Proposed")].iloc[0]["f1_macro_std"]  for d in DATASETS]
+
+    bars1 = ax2.bar(x - width/2, bl_means, width, yerr=bl_stds, capsize=4,
+                    label="Baseline", color="#3498db", edgecolor="white", zorder=3)
+    bars2 = ax2.bar(x + width/2, pr_means, width, yerr=pr_stds, capsize=4,
+                    label="Proposed", color="#e67e22", edgecolor="white", zorder=3)
+    for bar, v in zip(bars1, bl_means):
+        ax2.text(bar.get_x()+bar.get_width()/2, v-0.06, f"{v:.3f}",
+                 ha="center", va="top", fontsize=8, color="white", fontweight="bold")
+    for bar, v in zip(bars2, pr_means):
+        ax2.text(bar.get_x()+bar.get_width()/2, v-0.06, f"{v:.3f}",
+                 ha="center", va="top", fontsize=8, color="white", fontweight="bold")
+    ax2.set_xticks(x)
+    ax2.set_xticklabels([DATASET_SHORT[d] for d in DATASETS], fontsize=9)
+    ax2.set_ylim(0.55, 0.98)
+    ax2.set_ylabel("Macro F1-score", fontsize=12)
+    ax2.yaxis.grid(True, linestyle="--", alpha=0.6)
+    ax2.set_axisbelow(True)
+    ax2.legend(fontsize=11)
+    ax2.set_title("Macro F1 tren 6 tap test (3 seeds)\nBaseline vs Proposed",
+                  fontsize=12, fontweight="bold")
+
+    fig.suptitle("Ket qua toan dien: PhoBERT + Teencode Normalization",
+                 fontsize=14, fontweight="bold", y=0.98)
     fig.tight_layout()
-    out = fr"{OUT}\confusion_matrices.png"
-    fig.savefig(out, dpi=180, bbox_inches="tight")
+    out = os.path.join(OUT, "f1_noise_curve_3seeds.png")
+    fig.savefig(out, dpi=200, bbox_inches="tight")
     plt.close(fig)
     print(f"  -> Saved: {out}")
 
-
 # ---------------------------------------------------------------------------
-# 4. BIEU DO F1 THEO MUC NHIEU (0% -> 10% -> 30% -> 50%)
+# 4. BANG KET QUA CHINH (anh)
 # ---------------------------------------------------------------------------
-def plot_noise_f1_curve():
-    """
-    Hien tai chi co ket qua cho test (0% noise) va test_teencode.
-    Ve khung bieu do chuan; dien so lieu PENDING tu Ni 2.
-    """
-    print("\n" + "=" * 65)
-    print(" [4] BIEU DO F1 THEO MUC NHIEU")
-    print("=" * 65)
+def plot_main_table(df_summary):
+    print("  [3] Ve bang ket qua chinh...")
 
-    pred_bl = pd.read_csv(fr"{PRED}\baseline_model_test_predictions.csv")
-    pred_pr = pd.read_csv(fr"{PRED}\proposed_model_test_predictions.csv")
+    fig, ax = plt.subplots(figsize=(16, 4.5))
+    ax.axis("off")
 
-    bl_f1_0 = f1_score(pred_bl["true_label"], pred_bl["predicted_label"],
-                       average="macro", zero_division=0)
-    pr_f1_0 = f1_score(pred_pr["true_label"], pred_pr["predicted_label"],
-                       average="macro", zero_division=0)
+    headers = [
+        "Tap kiem thu", "So mau",
+        "Baseline Macro-F1\n(Mean +- Std, 3 seeds)",
+        "Proposed Macro-F1\n(Mean +- Std, 3 seeds)",
+        "Delta Macro-F1\n(Proposed - Baseline)"
+    ]
+    rows = []
+    for _, r in df_summary.iterrows():
+        delta = r["delta_macro_f1"]
+        sign  = "+" if delta > 0 else ""
+        rows.append([
+            DATASET_DISPLAY[r["dataset"]],
+            f"{r['n_samples']:,}",
+            r["baseline_macro_f1"],
+            r["proposed_macro_f1"],
+            f"{sign}{delta:.4f}",
+        ])
 
-    # Ket qua thuc tu noise sets (PENDING - can Ni 2)
-    # Dien placeholder None, duoc ve dut doan
-    noise_pct = [0, 10, 30, 50]
-    bl_scores = [bl_f1_0, None, None, None]  # PENDING
-    pr_scores = [pr_f1_0, None, None, None]  # PENDING
+    tbl = ax.table(cellText=rows, colLabels=headers, cellLoc="center", loc="center")
+    tbl.auto_set_font_size(False)
+    tbl.set_fontsize(10.5)
+    tbl.scale(1, 1.75)
 
-    fig, ax = plt.subplots(figsize=(9, 5))
-    colors = {"Baseline": "#3498db", "Proposed": "#e67e22"}
+    for j in range(len(headers)):
+        tbl[(0, j)].set_facecolor("#1f497d")
+        tbl[(0, j)].set_text_props(color="white", fontweight="bold")
+    for i in range(1, len(rows)+1):
+        for j in range(len(headers)):
+            tbl[(i, j)].set_facecolor("#f0f4f8" if i%2==0 else "white")
+        delta_val = float(rows[i-1][4])
+        tbl[(i, 4)].set_facecolor("#d4edda" if delta_val > 0 else "#f8d7da")
+        tbl[(i, 4)].set_text_props(
+            color="#155724" if delta_val > 0 else "#721c24",
+            fontweight="bold"
+        )
 
-    for model_name, scores in [("Baseline", bl_scores), ("Proposed", pr_scores)]:
-        x_valid = [x for x, v in zip(noise_pct, scores) if v is not None]
-        y_valid = [v for v in scores if v is not None]
-        ax.plot(x_valid, y_valid, "o-", color=colors[model_name],
-                linewidth=2.5, markersize=8, label=model_name)
-        for x, y in zip(x_valid, y_valid):
-            ax.annotate(f"{y:.4f}", (x, y),
-                        textcoords="offset points", xytext=(0, 10),
-                        ha="center", fontsize=9, fontweight="bold",
-                        color=colors[model_name])
-
-    # Danh dau diem PENDING
-    pending_x = [10, 30, 50]
-    for px in pending_x:
-        ax.axvline(px, color="gray", linestyle=":", alpha=0.4)
-    ax.text(30, (bl_f1_0 + pr_f1_0)/2,
-            "⚠ PENDING\n(can Ni 2 export\npredictions cho\nnoise sets)",
-            ha="center", va="center", fontsize=9, color="gray",
-            bbox=dict(boxstyle="round,pad=0.4", facecolor="lightyellow",
-                      edgecolor="gray", alpha=0.8))
-
-    ax.set_xticks(noise_pct)
-    ax.set_xticklabels(["0%\n(test goc)", "10%\n(noise_10)", "30%\n(noise_30)", "50%\n(noise_50)"])
-    ax.set_xlabel("Muc do nhieu Teencode (%)", fontsize=12)
-    ax.set_ylabel("Macro F1-score", fontsize=12)
-    ax.set_ylim(0.5, 1.05)
-    ax.yaxis.grid(True, linestyle="--", alpha=0.5)
-    ax.set_axisbelow(True)
-    ax.legend(fontsize=11, title="Mo hinh")
-    ax.set_title("Duong cong F1 theo muc do nhieu Teencode\n(0% → 10% → 30% → 50%)",
-                 fontsize=13, fontweight="bold")
+    ax.set_title("BANG KET QUA CHINH THUC NGHIEM QUA 3 SEEDS (42, 123, 456)\n"
+                 "Phan tich: Ni 3 (Son) — feat/evaluation",
+                 fontsize=13, fontweight="bold", pad=20)
     fig.tight_layout()
-    out = fr"{OUT}\f1_noise_curve.png"
-    fig.savefig(out, dpi=180, bbox_inches="tight")
+    out = os.path.join(OUT, "main_results_table_3seeds.png")
+    fig.savefig(out, dpi=200, bbox_inches="tight")
     plt.close(fig)
-    print(f"  -> Saved (khung): {out}")
-    print("  NOTE: So lieu noise 10/30/50 con PENDING — can Ni 2 export")
+    print(f"  -> Saved: {out}")
 
+# ---------------------------------------------------------------------------
+# 5. CONFUSION MATRICES (seed 42, 2 model x 6 tap = 2 figure)
+# ---------------------------------------------------------------------------
+def plot_confusion_matrices(cm_dict):
+    print("  [4] Ve Confusion Matrices...")
+    cmaps = {"Baseline": "Blues", "Proposed": "Greens"}
+
+    for model in MODELS:
+        fig, axes = plt.subplots(2, 3, figsize=(15, 9))
+        for ax, dataset in zip(axes.flatten(), DATASETS):
+            key = (model, dataset)
+            if key not in cm_dict:
+                ax.set_visible(False)
+                continue
+            cm = cm_dict[key]
+            mac_f1 = f1_score(
+                np.repeat(np.arange(3), cm.sum(axis=1)),
+                np.concatenate([[i]*cm[i,:].sum() for i in range(3)]),
+                average="macro", zero_division=0
+            )
+            acc = cm.diagonal().sum() / cm.sum()
+            sns.heatmap(cm, annot=True, fmt="d", cmap=cmaps[model],
+                        xticklabels=LABEL_SHORT, yticklabels=LABEL_SHORT,
+                        ax=ax, linewidths=0.5, linecolor="white")
+            ax.set_title(f"{DATASET_SHORT[dataset]}\nAcc={acc:.3f}  F1={mac_f1:.3f}",
+                         fontsize=10.5, fontweight="bold")
+            ax.set_xlabel("Predicted", fontsize=9.5)
+            ax.set_ylabel("Actual", fontsize=9.5)
+        fig.suptitle(f"Confusion Matrices — Mo hinh {model} (Seed 42)\n"
+                     f"(Neg=Negative / Neu=Neutral / Pos=Positive)",
+                     fontsize=14, fontweight="bold", y=0.99)
+        fig.tight_layout()
+        out = os.path.join(OUT, f"confusion_matrices_{model}.png")
+        fig.savefig(out, dpi=200, bbox_inches="tight")
+        plt.close(fig)
+        print(f"  -> Saved: {out}")
 
 # ---------------------------------------------------------------------------
 # MAIN
 # ---------------------------------------------------------------------------
 if __name__ == "__main__":
-    df_metrics, pred_bl, pred_pr, pred_bl_tc, pred_pr_tc = compute_metrics_all_sets()
-    compute_seed_stats()
-    plot_confusion_matrices(pred_bl, pred_pr, pred_bl_tc, pred_pr_tc)
-    plot_noise_f1_curve()
+    df_all, grouped, df_summary, cm_dict = compute_all()
+    plot_noise_curve(grouped)
+    plot_main_table(df_summary)
+    plot_confusion_matrices(cm_dict)
     print("\n" + "=" * 65)
-    print("  DONE! Ket qua tai: evaluation/01_metrics/")
+    print("  HOAN THANH! Ket qua tai: evaluation/01_metrics/")
     print("=" * 65)
