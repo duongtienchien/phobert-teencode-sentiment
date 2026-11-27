@@ -1,0 +1,17 @@
+{
+  "seed": 42,
+  "Baseline": {
+    "silhouette": 0.5971141457557678,
+    "accuracy": 0.8816964285714286,
+    "teencode_n": 56,
+    "teencode_correct": 51,
+    "cosine_median_noise50": 0.9715675115585327
+  },
+  "Đề xuất": {
+    "silhouette": 0.6138644814491272,
+    "accuracy": 0.8727678571428571,
+    "teencode_n": 56,
+    "teencode_correct": 53,
+    "cosine_median_noise50": 0.9999999403953552
+  }
+}
