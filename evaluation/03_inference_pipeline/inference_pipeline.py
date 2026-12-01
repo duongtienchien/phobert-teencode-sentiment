@@ -120,8 +120,12 @@ def _load_phobert(checkpoint_path: str = None):
     Tra ve (model, tokenizer) hoac (None, None).
     """
     if checkpoint_path is None:
-        # Thu tim tu bien moi truong
+        # Thu tim tu bien moi truong hoac thu muc checkpoints/
         checkpoint_path = os.environ.get("PHOBERT_CHECKPOINT", "")
+        if not checkpoint_path:
+            default_ckpt = os.path.join(BASE, "checkpoints", "proposed_model_seed42")
+            if os.path.exists(os.path.join(default_ckpt, "config.json")):
+                checkpoint_path = default_ckpt
 
     if not checkpoint_path or not os.path.exists(checkpoint_path):
         print(f"  [INFO] Checkpoint PhoBERT chua co ({checkpoint_path}).")

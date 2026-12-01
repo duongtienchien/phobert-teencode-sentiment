@@ -33,17 +33,17 @@ LABEL_MAP = {0: "Negative", 1: "Neutral", 2: "Positive"}
 # UTILS — Phan loai loi
 # ===========================================================================
 IRONY_PATTERNS = [
-    r'(=\)|\)\)|:v|:3|:>|haha|hehe|hihi|he+|🤣|😂|😏|😒|🙄|😑|😐)',
+    r'(=\)|\)\)|:v|:3|:>|haha|hehe|hihi|he+|🤣|😂|😏|😒|🙄|😑|😐|🥺|🦋)',
     r'\b(hay\s+(đấy|nhỉ|lắm|thật|ghê|vậy)|đỉnh\s+(thật|vậy|ghê|quá)|giỏi\s+(thật|ghê|lắm)|'
     r'thông\s+minh\s+(quá|thật|vậy)|tuyệt\s+(vời\s+quá|thật)|xịn\s+(ghê|thật|lắm))\b',
     r'\b(nói\s+thì|nghe\s+thì|nhìn\s+thì).*(hay|tốt|đẹp|ổn)',
-    r'\b(ai\s+ngờ|không\s+ngờ|bất\s+ngờ)\b',
+    r'\b(ai\s+ngờ|không\s+ngờ|bất\s+ngờ|tưởng\s+ai|hoá\s+ra|hóa\s+ra)\b',
     r'\b(chưa\s+bao\s+giờ\s+thấy).*(hay|tốt|giỏi|đỉnh)',
     r'\b(mình\s+không\s+hiểu\s+sao\s+có\s+người)\b',
     r'^(dạ|ừ|uh|oke|okay)[,.]?\s*(em|anh|mình|tôi)?\s*(nghèo|dốt|ngu|tệ|lười)',
     r'\?(.*)(được\s+gì|làm\s+được|hiểu\s+gì|biết\s+gì)',
     r':\)+|:\s*D\b',
-    r'\b(spill|tea|cap\s+xong|ngồi\s+đơ|plot\s+twist)\b',
+    r'\b(spill|tea|cap\s+xong|ngồi\s+đơ|plot\s+twist|cổng\s+trời|lại\s+drama)\b',
 ]
 
 NEG_DOUBLE_PATTERNS = [
@@ -52,7 +52,21 @@ NEG_DOUBLE_PATTERNS = [
     r'\b(ko\s+phai\s+ko|kg\s+phai\s+kg)\b',
     r'\b(ai\s+chê\s+thì\s+thôi|chê\s+thì\s+thôi)\b',
     r'\b(không\s+phải\s+là\s+không|chẳng\s+phải\s+là)\b',
-    r'\b(không\s+sao[,.]?\s+chỉ\s+là)\b',
+    r'\b(không\s+sao[,.]?\s+chỉ\s+là|diễn\s+mà\s+như\s+không)\b',
+]
+
+NEG_SHIFT_PATTERNS = [
+    r'\b(không\s+cao\s+đâu|không\s+muốn|không\s+biết|không\s+có\s+gì|không\s+liên\s+quan|'
+    r'đừng\s+soi|chưa\s+hiểu|chưa\s+kịp|thiếu\s+logic|không\s+hề|chẳng\s+có)\b',
+]
+
+QUESTION_PATTERNS = [
+    r'\?\s*$',
+    r'\b(có\s+ai|ai\s+dám|tại\s+sao|thế\s+nào|được\s+không|hả\s+trời|sao\s+mình|vậy\s+sao)\b',
+]
+
+EN_SLANG_PATTERNS = [
+    r'\b(too\s+obvious|relationship|precious|drama|view|stream|clip|newbie|story|celeb|reaction|slow\s+burn|sống\s+ảo|bị\s+lú)\b',
 ]
 
 CONTEXT_MISSING_PATTERNS = [
@@ -63,7 +77,7 @@ CONTEXT_MISSING_PATTERNS = [
 ]
 
 def classify_error(row):
-    """Phan loai loai loi tu comment goc."""
+    """Phan loai loai loi tu comment goc (tach nho nhom 'other')."""
     text = str(row.get("comment", "")).lower()
     categories = []
 
@@ -72,6 +86,14 @@ def classify_error(row):
 
     if any(re.search(p, text, re.IGNORECASE) for p in NEG_DOUBLE_PATTERNS):
         categories.append("phu_dinh_kep")
+    elif any(re.search(p, text, re.IGNORECASE) for p in NEG_SHIFT_PATTERNS):
+        categories.append("phu_dinh_dao_chieu")
+
+    if any(re.search(p, text, re.IGNORECASE) for p in QUESTION_PATTERNS):
+        categories.append("cau_hoi_phan_van")
+
+    if any(re.search(p, text, re.IGNORECASE) for p in EN_SLANG_PATTERNS):
+        categories.append("tieng_anh_slang")
 
     if any(re.search(p, text, re.IGNORECASE) for p in CONTEXT_MISSING_PATTERNS):
         categories.append("ngu_canh_thieu")
@@ -92,6 +114,8 @@ def classify_error(row):
     if not categories:
         if has_rep:
             categories.append("teencode_phuc_tap")
+        elif row.get("true_label") == 1 or row.get("predicted_label") == 1:
+            categories.append("nhap_nhang_trung_tinh")
         else:
             categories.append("other")
 
@@ -239,32 +263,46 @@ def plot_error_charts(combined, df_summary):
     ax = axes[0]
     pivot = df_summary.pivot(index="test_set", columns="model",
                              values="error_rate_%").fillna(0)
+    pivot.rename(columns={"Proposed": "Đề xuất"}, inplace=True)
+    pivot.rename(index={"test": "Test gốc", "teencode": "Teencode thật"}, inplace=True)
     pivot.plot(kind="bar", ax=ax, color=["#3498db", "#e67e22"],
-               edgecolor="white", rot=20)
-    ax.set_title("Error Rate (%) by Model & Test Set",
+               edgecolor="white", rot=0)
+    ax.set_title("Tỷ lệ lỗi (%) theo Mô hình & Tập kiểm thử",
                  fontsize=11, fontweight="bold")
-    ax.set_ylabel("Error Rate (%)")
+    ax.set_ylabel("Tỷ lệ lỗi (%)")
     ax.set_xlabel("")
     ax.yaxis.grid(True, linestyle="--", alpha=0.5)
     ax.set_axisbelow(True)
-    ax.legend(title="Model", fontsize=9)
+    ax.legend(title="Mô hình", fontsize=9)
     for container in ax.containers:
         ax.bar_label(container, fmt="%.1f%%", fontsize=8, padding=2)
 
     # --- (b) Error category breakdown ---
     ax2 = axes[1]
+    cat_labels = {
+        "nhap_nhang_trung_tinh": "Nhập nhằng Trung tính",
+        "cau_hoi_phan_van": "Câu hỏi / phân vân",
+        "phu_dinh_dao_chieu": "Phủ định đảo chiều",
+        "mia_mai_sarcasm": "Mỉa mai / sarcasm",
+        "ngu_canh_thieu": "Ngữ cảnh thiếu",
+        "tieng_anh_slang": "Tiếng Anh / slang",
+        "teencode_phuc_tap": "Teencode phức tạp",
+        "phu_dinh_kep": "Phủ định kép",
+        "other": "Khác (other)",
+    }
     cat_all = {}
     for cats in combined["error_category"]:
         for c in str(cats).split("|"):
-            cat_all[c] = cat_all.get(c, 0) + 1
+            lbl = cat_labels.get(c, c)
+            cat_all[lbl] = cat_all.get(lbl, 0) + 1
     df_cat = pd.DataFrame(list(cat_all.items()),
                           columns=["category", "count"]).sort_values("count", ascending=True)
     colors_cat = plt.cm.Set2(np.linspace(0, 1, len(df_cat)))
     df_cat.plot.barh(x="category", y="count", ax=ax2,
                      color=colors_cat, legend=False)
-    ax2.set_title("Error Category Distribution\n(All Models & Sets)",
+    ax2.set_title("Phân bố nhóm lỗi\n(Tất cả mô hình & tập kiểm thử)",
                   fontsize=11, fontweight="bold")
-    ax2.set_xlabel("Count")
+    ax2.set_xlabel("Số lượng")
     ax2.set_ylabel("")
     ax2.xaxis.grid(True, linestyle="--", alpha=0.5)
     ax2.set_axisbelow(True)
@@ -282,10 +320,10 @@ def plot_error_charts(combined, df_summary):
             startangle=90,
             pctdistance=0.75,
             wedgeprops={"edgecolor": "white", "linewidth": 1.5})
-    ax3.set_title("Error Types Distribution\n(True -> Predicted)",
+    ax3.set_title("Phân bố hướng nhầm lẫn\n(Nhãn thật -> Dự đoán)",
                   fontsize=11, fontweight="bold")
 
-    fig.suptitle("Error Analysis — PhoBERT Teencode Sentiment (v2 data, seed42)",
+    fig.suptitle("Phân tích sai số — PhoBERT + Chuẩn hóa Teencode (dữ liệu v2, seed 42)",
                  fontsize=14, fontweight="bold", y=1.01)
     fig.tight_layout()
     out = os.path.join(OUT, "error_analysis_charts.png")
@@ -307,15 +345,16 @@ def plot_error_charts(combined, df_summary):
         df_pred = pd.read_csv(fpath)
         correct = df_pred[df_pred["true_label"] == df_pred["predicted_label"]]["confidence"]
         wrong   = df_pred[df_pred["true_label"] != df_pred["predicted_label"]]["confidence"]
-        ax.hist(correct, bins=20, alpha=0.65, color="#2ecc71", label=f"Correct (n={len(correct)})")
-        ax.hist(wrong,   bins=20, alpha=0.65, color="#e74c3c", label=f"Wrong   (n={len(wrong)})")
-        ax.set_title(f"Confidence Distribution — {model}", fontsize=11, fontweight="bold")
-        ax.set_xlabel("Confidence Score")
-        ax.set_ylabel("Count")
+        ax.hist(correct, bins=20, alpha=0.65, color="#2ecc71", label=f"Đoán đúng (n={len(correct)})")
+        ax.hist(wrong,   bins=20, alpha=0.65, color="#e74c3c", label=f"Đoán sai  (n={len(wrong)})")
+        model_vi = "Baseline" if model == "Baseline" else "Đề xuất"
+        ax.set_title(f"Phân bố độ tin cậy — {model_vi}", fontsize=11, fontweight="bold")
+        ax.set_xlabel("Độ tin cậy (Confidence)")
+        ax.set_ylabel("Số lượng")
         ax.legend(fontsize=9)
         ax.yaxis.grid(True, linestyle="--", alpha=0.5)
         ax.set_axisbelow(True)
-    fig2.suptitle("Prediction Confidence: Correct vs Wrong (seed42, v2 data)",
+    fig2.suptitle("Độ tin cậy dự đoán: Đúng vs Sai (seed 42, dữ liệu v2)",
                   fontsize=13, fontweight="bold", y=1.01)
     fig2.tight_layout()
     out2 = os.path.join(OUT, "confidence_distribution.png")
@@ -358,11 +397,11 @@ def plot_error_charts(combined, df_summary):
     x = np.arange(len(labels))
     width = 0.35
     bars1 = ax3.bar(x - width/2, bl_err_rates, width, label="Baseline", color="#3498db", edgecolor="white")
-    bars2 = ax3.bar(x + width/2, pr_err_rates, width, label="Proposed", color="#e67e22", edgecolor="white")
+    bars2 = ax3.bar(x + width/2, pr_err_rates, width, label="Đề xuất", color="#e67e22", edgecolor="white")
     ax3.set_xticks(x)
-    ax3.set_xticklabels(labels, fontsize=10)
-    ax3.set_ylabel("Error Rate (%)")
-    ax3.set_title("Error Rate theo muc do nhieu (Seed 42, v2 data)",
+    ax3.set_xticklabels(["Test gốc (0%)", "Nhiễu 10%", "Nhiễu 30%", "Nhiễu 50%"], fontsize=10)
+    ax3.set_ylabel("Tỷ lệ lỗi (%)")
+    ax3.set_title("Tỷ lệ lỗi theo mức độ nhiễu Teencode (Seed 42, dữ liệu v2)",
                   fontsize=12, fontweight="bold")
     ax3.yaxis.grid(True, linestyle="--", alpha=0.5)
     ax3.set_axisbelow(True)

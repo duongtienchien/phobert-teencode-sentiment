@@ -36,22 +36,22 @@ MODELS  = ["Baseline", "Proposed"]
 DATASETS = ["test", "noise_10", "noise_30", "noise_50", "khong_dau", "teencode"]
 
 DATASET_DISPLAY = {
-    "test"      : "test.csv (0% nhieu)",
-    "noise_10"  : "test_noise_10 (~3% bien doi)",
-    "noise_30"  : "test_noise_30 (~9% bien doi)",
-    "noise_50"  : "test_noise_50 (~15% bien doi)",
-    "khong_dau" : "test_khong_dau (bo dau)",
-    "teencode"  : "test_teencode (teencode that)",
+    "test"      : "test.csv (0% nhiễu)",
+    "noise_10"  : "test_noise_10 (~3% biến đổi)",
+    "noise_30"  : "test_noise_30 (~9% biến đổi)",
+    "noise_50"  : "test_noise_50 (~15% biến đổi)",
+    "khong_dau" : "test_khong_dau (bỏ dấu)",
+    "teencode"  : "test_teencode (teencode thật)",
 }
 DATASET_SHORT = {
-    "test"      : "test\n(0%)",
-    "noise_10"  : "noise_10\n(10%)",
-    "noise_30"  : "noise_30\n(30%)",
-    "noise_50"  : "noise_50\n(50%)",
-    "khong_dau" : "khong_dau",
-    "teencode"  : "teencode\nthat",
+    "test"      : "Test gốc\n(0%)",
+    "noise_10"  : "Nhiễu 10%\n(noise_10)",
+    "noise_30"  : "Nhiễu 30%\n(noise_30)",
+    "noise_50"  : "Nhiễu 50%\n(noise_50)",
+    "khong_dau" : "Không dấu",
+    "teencode"  : "Teencode\nthật",
 }
-LABEL_SHORT = ["Neg", "Neu", "Pos"]
+LABEL_SHORT = ["Tiêu cực", "Trung tính", "Tích cực"]
 
 # ---------------------------------------------------------------------------
 # 1. DOC VA GHEP DU LIEU THEO ID
@@ -201,14 +201,14 @@ def plot_noise_curve(grouped):
                         color=colors[model])
 
     ax.set_xticks(noise_pct)
-    ax.set_xticklabels(["0%\n(test goc)", "10%\n(noise_10)", "30%\n(noise_30)", "50%\n(noise_50)"], fontsize=10)
+    ax.set_xticklabels(["0%\n(test gốc)", "10%\n(noise_10)", "30%\n(noise_30)", "50%\n(noise_50)"], fontsize=10)
     ax.set_ylim(0.80, 0.90)
-    ax.set_xlabel("Muc do nhieu Teencode (%)", fontsize=12)
-    ax.set_ylabel("Macro F1-score (Mean +- Std, 3 seeds)", fontsize=12)
+    ax.set_xlabel("Mức độ nhiễu Teencode (%)", fontsize=12)
+    ax.set_ylabel("Macro F1-score (Trung bình ± Độ lệch chuẩn, 3 seed)", fontsize=11)
     ax.yaxis.grid(True, linestyle="--", alpha=0.6)
     ax.set_axisbelow(True)
     ax.legend(fontsize=10, loc="lower left")
-    ax.set_title("Duong cong Macro F1 theo muc do nhieu Teencode\n(Mean +- Std qua 3 seeds: 42, 123, 456)",
+    ax.set_title("Đường cong Macro F1 theo mức độ nhiễu Teencode\n(Trung bình ± Độ lệch chuẩn qua 3 seed: 42, 123, 456)",
                  fontsize=12, fontweight="bold")
 
     # --- (b) Bar chart 6 tap ---
@@ -237,10 +237,10 @@ def plot_noise_curve(grouped):
     ax2.yaxis.grid(True, linestyle="--", alpha=0.6)
     ax2.set_axisbelow(True)
     ax2.legend(fontsize=11)
-    ax2.set_title("Macro F1 tren 6 tap test (3 seeds)\nBaseline vs Proposed",
+    ax2.set_title("Macro F1 trên 6 tập kiểm tra (3 seed)\nBaseline vs Đề xuất",
                   fontsize=12, fontweight="bold")
 
-    fig.suptitle("Ket qua toan dien: PhoBERT + Teencode Normalization",
+    fig.suptitle("Kết quả toàn diện: PhoBERT + Chuẩn hóa Teencode",
                  fontsize=14, fontweight="bold", y=0.98)
     fig.tight_layout()
     out = os.path.join(OUT, "f1_noise_curve_3seeds.png")
@@ -258,10 +258,10 @@ def plot_main_table(df_summary):
     ax.axis("off")
 
     headers = [
-        "Tap kiem thu", "So mau",
-        "Baseline Macro-F1\n(Mean +- Std, 3 seeds)",
-        "Proposed Macro-F1\n(Mean +- Std, 3 seeds)",
-        "Delta Macro-F1\n(Proposed - Baseline)"
+        "Tập kiểm thử", "Số mẫu",
+        "Baseline Macro-F1\n(TB ± ĐLC, 3 seed)",
+        "Đề xuất Macro-F1\n(TB ± ĐLC, 3 seed)",
+        "Chênh lệch Macro-F1\n(Đề xuất - Baseline)"
     ]
     rows = []
     for _, r in df_summary.iterrows():
@@ -293,8 +293,8 @@ def plot_main_table(df_summary):
             fontweight="bold"
         )
 
-    ax.set_title("BANG KET QUA CHINH THUC NGHIEM QUA 3 SEEDS (42, 123, 456)\n"
-                 "Phan tich: Ni 3 (Son) — feat/evaluation",
+    ax.set_title("BẢNG KẾT QUẢ CHÍNH THỰC NGHIỆM QUA 3 SEED (42, 123, 456)\n"
+                 "Phân tích: Ní 3 (Sơn) — feat/evaluation",
                  fontsize=13, fontweight="bold", pad=20)
     fig.tight_layout()
     out = os.path.join(OUT, "main_results_table_3seeds.png")
@@ -317,21 +317,19 @@ def plot_confusion_matrices(cm_dict):
                 ax.set_visible(False)
                 continue
             cm = cm_dict[key]
-            mac_f1 = f1_score(
-                np.repeat(np.arange(3), cm.sum(axis=1)),
-                np.concatenate([[i]*cm[i,:].sum() for i in range(3)]),
-                average="macro", zero_division=0
-            )
+            tp = cm.diagonal()
+            denom = cm.sum(axis=1) + cm.sum(axis=0)
+            mac_f1 = np.mean(np.where(denom > 0, 2 * tp / denom, 0.0))
             acc = cm.diagonal().sum() / cm.sum()
             sns.heatmap(cm, annot=True, fmt="d", cmap=cmaps[model],
                         xticklabels=LABEL_SHORT, yticklabels=LABEL_SHORT,
                         ax=ax, linewidths=0.5, linecolor="white")
-            ax.set_title(f"{DATASET_SHORT[dataset]}\nAcc={acc:.3f}  F1={mac_f1:.3f}",
+            ax.set_title(f"{DATASET_SHORT[dataset]}\nĐộ chính xác={acc:.3f}  Macro-F1={mac_f1:.3f}",
                          fontsize=10.5, fontweight="bold")
-            ax.set_xlabel("Predicted", fontsize=9.5)
-            ax.set_ylabel("Actual", fontsize=9.5)
-        fig.suptitle(f"Confusion Matrices — Mo hinh {model} (Seed 42)\n"
-                     f"(Neg=Negative / Neu=Neutral / Pos=Positive)",
+            ax.set_xlabel("Nhãn dự đoán", fontsize=9.5)
+            ax.set_ylabel("Nhãn thật", fontsize=9.5)
+        model_vi = "Baseline" if model == "Baseline" else "Đề xuất"
+        fig.suptitle(f"Ma trận nhầm lẫn — Mô hình {model_vi} (Seed 42)",
                      fontsize=14, fontweight="bold", y=0.99)
         fig.tight_layout()
         out = os.path.join(OUT, f"confusion_matrices_{model}.png")
