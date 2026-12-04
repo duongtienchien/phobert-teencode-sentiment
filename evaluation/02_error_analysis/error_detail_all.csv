@@ -1,56 +1,56 @@
 ﻿model,test_set,id,comment,true_name,pred_name,error_type,error_category,confidence,has_replacement,replacements,teencode_missed,category,is_teencode
 Baseline,test,vne_00459,tuyet voi qua,Positive,Negative,Positive -> Negative,ngu_canh_thieu,0.9942344,False,[],False,excellent,False
-Baseline,test,vne_01922,"clip chỉ là vui thôi, đừng soi quá",Positive,Neutral,Positive -> Neutral,other,0.9881071,False,[],False,lighthearted,False
-Baseline,test,vne_01713,ăn xong ra quán khác ăn tiếp mới đủ,Negative,Neutral,Negative -> Neutral,other,0.9850942,False,[],False,satire,False
+Baseline,test,vne_01922,"clip chỉ là vui thôi, đừng soi quá",Positive,Neutral,Positive -> Neutral,phu_dinh_dao_chieu|tieng_anh_slang,0.9881071,False,[],False,lighthearted,False
+Baseline,test,vne_01713,ăn xong ra quán khác ăn tiếp mới đủ,Negative,Neutral,Negative -> Neutral,nhap_nhang_trung_tinh,0.9850942,False,[],False,satire,False
 Baseline,test,vne_02606,"Dạ, em nghèo :)))",Positive,Negative,Positive -> Negative,mia_mai_sarcasm,0.594383,True,"["":)))→cười""]",False,appreciation,False
-Baseline,test,vne_02025,có ai vô học mà không lôi máy quay ra không?,Neutral,Positive,Neutral -> Positive,other,0.9990752,False,[],False,commentary,False
+Baseline,test,vne_02025,có ai vô học mà không lôi máy quay ra không?,Neutral,Positive,Neutral -> Positive,cau_hoi_phan_van,0.9990752,False,[],False,commentary,False
 Baseline,test,vne_02343,thi xong là ngủ li bì luôn á,Positive,Negative,Positive -> Negative,other,0.9891257,False,[],False,appreciation,False
 Baseline,test,vne_01374,20k ăn được gì ở quán cơm quê dượng bầu? 😢,Negative,Neutral,Negative -> Neutral,teencode_phuc_tap,0.99864966,True,"[""😢→khóc"", ""20k→20 nghìn""]",False,question,False
 Baseline,test,vne_00575,honey skin,Positive,Negative,Positive -> Negative,ngu_canh_thieu,0.41129312,False,[],False,golden_glow,False
-Baseline,test,vne_02594,Hạn chế kiểu này chỉ là tạm thời thôi,Positive,Neutral,Positive -> Neutral,other,0.9017493,False,[],False,appreciation,False
-Baseline,test,vne_03816,Có ai gặp trường hợp như mình không?,Neutral,Positive,Neutral -> Positive,other,0.9859406,False,[],False,question,False
-Baseline,test,vne_00912,"Không có gì đặc biệt, bình thường thôi",Negative,Neutral,Negative -> Neutral,other,0.99883467,False,[],False,mediocre,False
-Baseline,test,vne_04179,Làm lại video khác được không,Negative,Neutral,Negative -> Neutral,other,0.9981001,False,[],False,criticism,False
-Baseline,test,vne_01375,Xã hội mới có quán cơm giá cổng trời thế này 🥺,Negative,Positive,Negative -> Positive,other,0.9568325,False,[],False,sarcasm,False
+Baseline,test,vne_02594,Hạn chế kiểu này chỉ là tạm thời thôi,Positive,Neutral,Positive -> Neutral,nhap_nhang_trung_tinh,0.9017493,False,[],False,appreciation,False
+Baseline,test,vne_03816,Có ai gặp trường hợp như mình không?,Neutral,Positive,Neutral -> Positive,cau_hoi_phan_van,0.9859406,False,[],False,question,False
+Baseline,test,vne_00912,"Không có gì đặc biệt, bình thường thôi",Negative,Neutral,Negative -> Neutral,phu_dinh_dao_chieu,0.99883467,False,[],False,mediocre,False
+Baseline,test,vne_04179,Làm lại video khác được không,Negative,Neutral,Negative -> Neutral,cau_hoi_phan_van,0.9981001,False,[],False,criticism,False
+Baseline,test,vne_01375,Xã hội mới có quán cơm giá cổng trời thế này 🥺,Negative,Positive,Negative -> Positive,mia_mai_sarcasm,0.9568325,False,[],False,sarcasm,False
 Baseline,test,vne_02282,số hưởng nhất VN:)),Positive,Negative,Positive -> Negative,mia_mai_sarcasm,0.98496836,True,"[""vn→việt nam""]",False,appreciation,True
-Baseline,test,vne_02184,mắt kiểu: lại drama nữa hả trời,Positive,Negative,Positive -> Negative,other,0.99870086,False,[],False,reaction,False
-Baseline,test,vne_02460,coi kỹ thì giá không cao đâu nha,Positive,Neutral,Positive -> Neutral,other,0.6444924,False,[],False,appreciation,False
-Baseline,test,vne_02536,Nên nhìn nhận đa chiều hơn,Positive,Neutral,Positive -> Neutral,other,0.8566738,False,[],False,useful,False
+Baseline,test,vne_02184,mắt kiểu: lại drama nữa hả trời,Positive,Negative,Positive -> Negative,mia_mai_sarcasm|cau_hoi_phan_van|tieng_anh_slang,0.99870086,False,[],False,reaction,False
+Baseline,test,vne_02460,coi kỹ thì giá không cao đâu nha,Positive,Neutral,Positive -> Neutral,phu_dinh_dao_chieu,0.6444924,False,[],False,appreciation,False
+Baseline,test,vne_02536,Nên nhìn nhận đa chiều hơn,Positive,Neutral,Positive -> Neutral,nhap_nhang_trung_tinh,0.8566738,False,[],False,useful,False
 Baseline,test,vne_01938,nhiều bạn tưởng đùa nhưng người khác tổn thương thật,Negative,Positive,Negative -> Positive,other,0.9155046,False,[],False,realization,False
-Baseline,test,vne_01349,"Vắt kiệt view cơm quê dượng bầu, Huy ơi!",Neutral,Negative,Neutral -> Negative,other,0.96586263,False,[],False,humor,False
-Baseline,test,vne_01470,và sau này khi lớn khôn rồi,Neutral,Positive,Neutral -> Positive,other,0.99885476,False,[],False,reflection,False
+Baseline,test,vne_01349,"Vắt kiệt view cơm quê dượng bầu, Huy ơi!",Neutral,Negative,Neutral -> Negative,tieng_anh_slang,0.96586263,False,[],False,humor,False
+Baseline,test,vne_01470,và sau này khi lớn khôn rồi,Neutral,Positive,Neutral -> Positive,nhap_nhang_trung_tinh,0.99885476,False,[],False,reflection,False
 Baseline,test,vne_01395,Ăn cơm quê mà tưởng đang ở Dubai 😅,Negative,Neutral,Negative -> Neutral,teencode_phuc_tap,0.99670666,True,"[""😅→cười""]",False,humor,False
-Baseline,test,vne_01737,quán chỉ phù hợp để sống ảo,Neutral,Negative,Neutral -> Negative,other,0.999424,False,[],False,social\_use,False
+Baseline,test,vne_01737,quán chỉ phù hợp để sống ảo,Neutral,Negative,Neutral -> Negative,tieng_anh_slang,0.999424,False,[],False,social\_use,False
 Baseline,test,vne_02150,mệt chết :))),Neutral,Negative,Neutral -> Negative,mia_mai_sarcasm,0.9944008,True,"["":)))→cười""]",False,exhausted,False
 Baseline,test,vne_03666,Bạn nói đúng,Neutral,Positive,Neutral -> Positive,ngu_canh_thieu,0.99419,False,[],False,agreement,False
-Baseline,test,vne_04832,Tưởng ai hay ho lắm hoá ra cũng vậy,Negative,Positive,Negative -> Positive,other,0.8646372,False,[],False,insult,False
-Baseline,test,vne_02054,Em nhận sâu🦋nhá,Positive,Neutral,Positive -> Neutral,other,0.9979645,False,[],False,flirty,False
-Baseline,test,vne_01776,vẫn chưa hiểu thông điệp lắm,Neutral,Negative,Neutral -> Negative,other,0.9983798,False,[],False,confused,False
+Baseline,test,vne_04832,Tưởng ai hay ho lắm hoá ra cũng vậy,Negative,Positive,Negative -> Positive,mia_mai_sarcasm,0.8646372,False,[],False,insult,False
+Baseline,test,vne_02054,Em nhận sâu🦋nhá,Positive,Neutral,Positive -> Neutral,mia_mai_sarcasm,0.9979645,False,[],False,flirty,False
+Baseline,test,vne_01776,vẫn chưa hiểu thông điệp lắm,Neutral,Negative,Neutral -> Negative,phu_dinh_dao_chieu,0.9983798,False,[],False,confused,False
 Baseline,test,vne_02241,nhìu thằng con chửi bác bảo vệ chắc đó giờ k được ai dạy,Positive,Negative,Positive -> Negative,teencode_phuc_tap,0.99886274,True,"[""k→không""]",False,appreciation,True
-Baseline,test,vne_02220,ai dám nói học sinh không biết diễn xuất,Positive,Negative,Positive -> Negative,other,0.80488175,False,[],False,student\_talent,False
-Baseline,test,vne_03655,"Đoạn này hơi nhanh, tôi xem chưa kịp",Neutral,Negative,Neutral -> Negative,other,0.99141824,False,[],False,statement,False
-Baseline,test,vne_02055,Em nhận sâu🦋nhé,Positive,Neutral,Positive -> Neutral,other,0.99906355,False,[],False,flirty,False
-Baseline,test,vne_01628,"tức ghê, sao mình nghĩ nhiều thế",Neutral,Negative,Neutral -> Negative,other,0.9909031,False,[],False,overthinking,False
-Baseline,test,vne_02564,thế xem sẽ có phạm pháp không,Positive,Neutral,Positive -> Neutral,other,0.9730266,False,[],False,appreciation,False
-Baseline,test,vne_02218,diễn mà như không diễn,Positive,Negative,Positive -> Negative,other,0.999297,False,[],False,natural,False
-Baseline,test,vne_01775,mấy clip kiểu này hay mà hơi thiếu logic,Neutral,Negative,Neutral -> Negative,other,0.9980489,False,[],False,critique,False
-Baseline,test,vne_01418,Dượng bầu vắt view cơm quê tới khô luôn 😂,Neutral,Positive,Neutral -> Positive,mia_mai_sarcasm,0.9249816,True,"[""😂→cười""]",False,humor,False
-Baseline,test,vne_02534,Giải trí nhẹ thôi nè,Positive,Neutral,Positive -> Neutral,other,0.98357403,False,[],False,appreciation,False
+Baseline,test,vne_02220,ai dám nói học sinh không biết diễn xuất,Positive,Negative,Positive -> Negative,phu_dinh_dao_chieu|cau_hoi_phan_van,0.80488175,False,[],False,student\_talent,False
+Baseline,test,vne_03655,"Đoạn này hơi nhanh, tôi xem chưa kịp",Neutral,Negative,Neutral -> Negative,phu_dinh_dao_chieu,0.99141824,False,[],False,statement,False
+Baseline,test,vne_02055,Em nhận sâu🦋nhé,Positive,Neutral,Positive -> Neutral,mia_mai_sarcasm,0.99906355,False,[],False,flirty,False
+Baseline,test,vne_01628,"tức ghê, sao mình nghĩ nhiều thế",Neutral,Negative,Neutral -> Negative,cau_hoi_phan_van,0.9909031,False,[],False,overthinking,False
+Baseline,test,vne_02564,thế xem sẽ có phạm pháp không,Positive,Neutral,Positive -> Neutral,nhap_nhang_trung_tinh,0.9730266,False,[],False,appreciation,False
+Baseline,test,vne_02218,diễn mà như không diễn,Positive,Negative,Positive -> Negative,phu_dinh_kep,0.999297,False,[],False,natural,False
+Baseline,test,vne_01775,mấy clip kiểu này hay mà hơi thiếu logic,Neutral,Negative,Neutral -> Negative,phu_dinh_dao_chieu|tieng_anh_slang,0.9980489,False,[],False,critique,False
+Baseline,test,vne_01418,Dượng bầu vắt view cơm quê tới khô luôn 😂,Neutral,Positive,Neutral -> Positive,mia_mai_sarcasm|tieng_anh_slang,0.9249816,True,"[""😂→cười""]",False,humor,False
+Baseline,test,vne_02534,Giải trí nhẹ thôi nè,Positive,Neutral,Positive -> Neutral,nhap_nhang_trung_tinh,0.98357403,False,[],False,appreciation,False
 Baseline,test,vne_04439,nghe muon tat am thanh,Negative,Neutral,Negative -> Neutral,mia_mai_sarcasm|ngu_canh_thieu,0.9844716,False,[],False,disappointment,False
 Baseline,test,vne_04557,cha ca khong con nong,Negative,Positive,Negative -> Positive,ngu_canh_thieu,0.9961959,False,[],False,criticism,False
 Baseline,test,vne_00510,ko ro,Neutral,Negative,Neutral -> Negative,ngu_canh_thieu,0.9895271,True,"[""ko→không""]",False,unclear,True
-Baseline,test,vne_01932,mấy cái clip vậy dễ bị bóp méo ý nghĩa,Neutral,Negative,Neutral -> Negative,other,0.99860233,False,[],False,distortion,False
+Baseline,test,vne_01932,mấy cái clip vậy dễ bị bóp méo ý nghĩa,Neutral,Negative,Neutral -> Negative,tieng_anh_slang,0.99860233,False,[],False,distortion,False
 Baseline,test,vne_02515,Check biển số xe là ra ngay,Positive,Neutral,Positive -> Neutral,mia_mai_sarcasm,0.9340983,False,[],False,appreciation,False
-Baseline,test,vne_02068,vô bệnh viện mà không muốn xuất viện,Positive,Negative,Positive -> Negative,other,0.99754274,False,[],False,teasing,False
+Baseline,test,vne_02068,vô bệnh viện mà không muốn xuất viện,Positive,Negative,Positive -> Negative,phu_dinh_dao_chieu,0.99754274,False,[],False,teasing,False
 Baseline,test,vne_04622,ngon nhin la biet,Neutral,Positive,Neutral -> Positive,ngu_canh_thieu,0.99882275,True,"[""biet→biết""]",False,statement,True
-Baseline,test,vne_00217,Relationship này precious lắm,Positive,Negative,Positive -> Negative,other,0.87132543,False,[],False,precious,False
-Baseline,test,vne_02026,"đẹp là một chuyện, học hành mới là chính nha mấy bạn",Neutral,Positive,Neutral -> Positive,other,0.9985676,False,[],False,reminder,False
-Baseline,test,vne_02028,lớp tui hồi xưa không ai trang điểm bao giờ,Neutral,Positive,Neutral -> Positive,other,0.88346434,False,[],False,contrast,False
+Baseline,test,vne_00217,Relationship này precious lắm,Positive,Negative,Positive -> Negative,tieng_anh_slang,0.87132543,False,[],False,precious,False
+Baseline,test,vne_02026,"đẹp là một chuyện, học hành mới là chính nha mấy bạn",Neutral,Positive,Neutral -> Positive,nhap_nhang_trung_tinh,0.9985676,False,[],False,reminder,False
+Baseline,test,vne_02028,lớp tui hồi xưa không ai trang điểm bao giờ,Neutral,Positive,Neutral -> Positive,nhap_nhang_trung_tinh,0.88346434,False,[],False,contrast,False
 Baseline,test,vne_00481,vl,Negative,Neutral,Negative -> Neutral,ngu_canh_thieu,0.9649173,True,"[""vl→vãi lồn""]",False,abbreviation_vulgar,True
-Baseline,test,vne_01772,cảm thấy hơi bị lú sau khi xem,Neutral,Negative,Neutral -> Negative,other,0.9995228,False,[],False,confusion,False
-Baseline,test,vne_02633,chia sẻ thêm cách phòng tránh đi mọi người,Positive,Neutral,Positive -> Neutral,other,0.99804115,False,[],False,useful,False
-Baseline,test,vne_03677,Không liên quan lắm,Neutral,Negative,Neutral -> Negative,other,0.9986809,False,[],False,statement,False
-Baseline,test,vne_01990,xem clip mà tự dưng thấy thiếu năng lượng,Neutral,Negative,Neutral -> Negative,other,0.9955699,False,[],False,envy,False
+Baseline,test,vne_01772,cảm thấy hơi bị lú sau khi xem,Neutral,Negative,Neutral -> Negative,tieng_anh_slang,0.9995228,False,[],False,confusion,False
+Baseline,test,vne_02633,chia sẻ thêm cách phòng tránh đi mọi người,Positive,Neutral,Positive -> Neutral,nhap_nhang_trung_tinh,0.99804115,False,[],False,useful,False
+Baseline,test,vne_03677,Không liên quan lắm,Neutral,Negative,Neutral -> Negative,phu_dinh_dao_chieu,0.9986809,False,[],False,statement,False
+Baseline,test,vne_01990,xem clip mà tự dưng thấy thiếu năng lượng,Neutral,Negative,Neutral -> Negative,tieng_anh_slang,0.9955699,False,[],False,envy,False
 Baseline,test,vne_00531,no cap,Positive,Neutral,Positive -> Neutral,ngu_canh_thieu,0.9987748,False,[],False,truth,False
 Baseline,teencode,vne_02282,số hưởng nhất VN:)),Positive,Negative,Positive -> Negative,mia_mai_sarcasm,0.9849685,True,"[""vn→việt nam""]",False,appreciation,True
 Baseline,teencode,vne_02241,nhìu thằng con chửi bác bảo vệ chắc đó giờ k được ai dạy,Positive,Negative,Positive -> Negative,teencode_phuc_tap,0.99886274,True,"[""k→không""]",False,appreciation,True
@@ -58,62 +58,62 @@ Baseline,teencode,vne_00510,ko ro,Neutral,Negative,Neutral -> Negative,ngu_canh_
 Baseline,teencode,vne_04622,ngon nhin la biet,Neutral,Positive,Neutral -> Positive,ngu_canh_thieu,0.99882275,True,"[""biet→biết""]",False,statement,True
 Baseline,teencode,vne_00481,vl,Negative,Neutral,Negative -> Neutral,ngu_canh_thieu,0.9649173,True,"[""vl→vãi lồn""]",False,abbreviation_vulgar,True
 Proposed,test,vne_00459,tuyet voi qua,Positive,Negative,Positive -> Negative,ngu_canh_thieu,0.998231,False,[],False,excellent,False
-Proposed,test,vne_01922,"clip chỉ là vui thôi, đừng soi quá",Positive,Neutral,Positive -> Neutral,other,0.9974898,False,[],False,lighthearted,False
-Proposed,test,vne_01713,ăn xong ra quán khác ăn tiếp mới đủ,Negative,Neutral,Negative -> Neutral,other,0.99884605,False,[],False,satire,False
-Proposed,test,vne_00226,"Valentine's Day is coming, tôi cần gấu",Neutral,Positive,Neutral -> Positive,other,0.99909306,False,[],False,single_status,False
-Proposed,test,vne_02025,có ai vô học mà không lôi máy quay ra không?,Neutral,Positive,Neutral -> Positive,other,0.993885,False,[],False,commentary,False
+Proposed,test,vne_01922,"clip chỉ là vui thôi, đừng soi quá",Positive,Neutral,Positive -> Neutral,phu_dinh_dao_chieu|tieng_anh_slang,0.9974898,False,[],False,lighthearted,False
+Proposed,test,vne_01713,ăn xong ra quán khác ăn tiếp mới đủ,Negative,Neutral,Negative -> Neutral,nhap_nhang_trung_tinh,0.99884605,False,[],False,satire,False
+Proposed,test,vne_00226,"Valentine's Day is coming, tôi cần gấu",Neutral,Positive,Neutral -> Positive,nhap_nhang_trung_tinh,0.99909306,False,[],False,single_status,False
+Proposed,test,vne_02025,có ai vô học mà không lôi máy quay ra không?,Neutral,Positive,Neutral -> Positive,cau_hoi_phan_van,0.993885,False,[],False,commentary,False
 Proposed,test,vne_01374,20k ăn được gì ở quán cơm quê dượng bầu? 😢,Negative,Neutral,Negative -> Neutral,teencode_phuc_tap,0.9986689,True,"[""😢→khóc"", ""20k→20 nghìn""]",False,question,False
 Proposed,test,vne_00575,honey skin,Positive,Negative,Positive -> Negative,ngu_canh_thieu,0.9987915,False,[],False,golden_glow,False
-Proposed,test,vne_02594,Hạn chế kiểu này chỉ là tạm thời thôi,Positive,Neutral,Positive -> Neutral,other,0.95778185,False,[],False,appreciation,False
+Proposed,test,vne_02594,Hạn chế kiểu này chỉ là tạm thời thôi,Positive,Neutral,Positive -> Neutral,nhap_nhang_trung_tinh,0.95778185,False,[],False,appreciation,False
 Proposed,test,vne_02445,"thấy vậy mà ngon đó, đừng đánh giá sớm",Positive,Negative,Positive -> Negative,other,0.9945722,False,[],False,useful,False
 Proposed,test,vne_02177,bị bắt quả tang ánh mắt hình viên đạn,Positive,Negative,Positive -> Negative,other,0.99920505,False,[],False,humor,False
-Proposed,test,vne_00912,"Không có gì đặc biệt, bình thường thôi",Negative,Neutral,Negative -> Neutral,other,0.9994435,False,[],False,mediocre,False
+Proposed,test,vne_00912,"Không có gì đặc biệt, bình thường thôi",Negative,Neutral,Negative -> Neutral,phu_dinh_dao_chieu,0.9994435,False,[],False,mediocre,False
 Proposed,test,vne_01525,bạn này lồng Jaian hay ghê,Positive,Neutral,Positive -> Neutral,mia_mai_sarcasm,0.99442756,False,[],False,praise,False
-Proposed,test,vne_04179,Làm lại video khác được không,Negative,Neutral,Negative -> Neutral,other,0.9992913,False,[],False,criticism,False
-Proposed,test,vne_01375,Xã hội mới có quán cơm giá cổng trời thế này 🥺,Negative,Neutral,Negative -> Neutral,other,0.8729871,False,[],False,sarcasm,False
+Proposed,test,vne_04179,Làm lại video khác được không,Negative,Neutral,Negative -> Neutral,cau_hoi_phan_van,0.9992913,False,[],False,criticism,False
+Proposed,test,vne_01375,Xã hội mới có quán cơm giá cổng trời thế này 🥺,Negative,Neutral,Negative -> Neutral,mia_mai_sarcasm,0.8729871,False,[],False,sarcasm,False
 Proposed,test,vne_02282,số hưởng nhất VN:)),Positive,Negative,Positive -> Negative,mia_mai_sarcasm,0.99931645,True,"[""vn→việt nam""]",False,appreciation,True
-Proposed,test,vne_02184,mắt kiểu: lại drama nữa hả trời,Positive,Negative,Positive -> Negative,other,0.9993451,False,[],False,reaction,False
-Proposed,test,vne_02460,coi kỹ thì giá không cao đâu nha,Positive,Neutral,Positive -> Neutral,other,0.9973731,False,[],False,appreciation,False
-Proposed,test,vne_02536,Nên nhìn nhận đa chiều hơn,Positive,Neutral,Positive -> Neutral,other,0.7032785,False,[],False,useful,False
+Proposed,test,vne_02184,mắt kiểu: lại drama nữa hả trời,Positive,Negative,Positive -> Negative,mia_mai_sarcasm|cau_hoi_phan_van|tieng_anh_slang,0.9993451,False,[],False,reaction,False
+Proposed,test,vne_02460,coi kỹ thì giá không cao đâu nha,Positive,Neutral,Positive -> Neutral,phu_dinh_dao_chieu,0.9973731,False,[],False,appreciation,False
+Proposed,test,vne_02536,Nên nhìn nhận đa chiều hơn,Positive,Neutral,Positive -> Neutral,nhap_nhang_trung_tinh,0.7032785,False,[],False,useful,False
 Proposed,test,vne_02666,Đừng làm bẩn mắt người khác nữa,Negative,Positive,Negative -> Positive,other,0.9961313,False,[],False,insult,False
 Proposed,test,vne_04772,di xe ban dem rat nguy hiem,Negative,Neutral,Negative -> Neutral,ngu_canh_thieu,0.9735874,False,[],False,criticism,False
 Proposed,test,vne_01938,nhiều bạn tưởng đùa nhưng người khác tổn thương thật,Negative,Positive,Negative -> Positive,other,0.9314724,False,[],False,realization,False
-Proposed,test,vne_00212,OTP của tôi đây!,Positive,Neutral,Positive -> Neutral,other,0.9988174,False,[],False,shipping,False
-Proposed,test,vne_01337,"Hè mà lạnh thế này, ve chắc shock nặng",Negative,Neutral,Negative -> Neutral,other,0.9840322,False,[],False,sarcasm,False
-Proposed,test,vne_01470,và sau này khi lớn khôn rồi,Neutral,Positive,Neutral -> Positive,other,0.99884796,False,[],False,reflection,False
+Proposed,test,vne_00212,OTP của tôi đây!,Positive,Neutral,Positive -> Neutral,nhap_nhang_trung_tinh,0.9988174,False,[],False,shipping,False
+Proposed,test,vne_01337,"Hè mà lạnh thế này, ve chắc shock nặng",Negative,Neutral,Negative -> Neutral,nhap_nhang_trung_tinh,0.9840322,False,[],False,sarcasm,False
+Proposed,test,vne_01470,và sau này khi lớn khôn rồi,Neutral,Positive,Neutral -> Positive,nhap_nhang_trung_tinh,0.99884796,False,[],False,reflection,False
 Proposed,test,vne_01395,Ăn cơm quê mà tưởng đang ở Dubai 😅,Negative,Neutral,Negative -> Neutral,teencode_phuc_tap,0.9990357,True,"[""😅→cười""]",False,humor,False
-Proposed,test,vne_01737,quán chỉ phù hợp để sống ảo,Neutral,Negative,Neutral -> Negative,other,0.99955493,False,[],False,social\_use,False
+Proposed,test,vne_01737,quán chỉ phù hợp để sống ảo,Neutral,Negative,Neutral -> Negative,tieng_anh_slang,0.99955493,False,[],False,social\_use,False
 Proposed,test,vne_02150,mệt chết :))),Neutral,Positive,Neutral -> Positive,mia_mai_sarcasm,0.9994336,True,"["":)))→cười""]",False,exhausted,False
-Proposed,test,vne_04832,Tưởng ai hay ho lắm hoá ra cũng vậy,Negative,Neutral,Negative -> Neutral,other,0.3871896,False,[],False,insult,False
-Proposed,test,vne_02054,Em nhận sâu🦋nhá,Positive,Neutral,Positive -> Neutral,other,0.99003345,False,[],False,flirty,False
-Proposed,test,vne_01912,"từng bị trêu vì giọng quê, nên hiểu cảm giác",Negative,Neutral,Negative -> Neutral,other,0.99909043,False,[],False,empathy,False
-Proposed,test,vne_01776,vẫn chưa hiểu thông điệp lắm,Neutral,Negative,Neutral -> Negative,other,0.99966824,False,[],False,confused,False
+Proposed,test,vne_04832,Tưởng ai hay ho lắm hoá ra cũng vậy,Negative,Neutral,Negative -> Neutral,mia_mai_sarcasm,0.3871896,False,[],False,insult,False
+Proposed,test,vne_02054,Em nhận sâu🦋nhá,Positive,Neutral,Positive -> Neutral,mia_mai_sarcasm,0.99003345,False,[],False,flirty,False
+Proposed,test,vne_01912,"từng bị trêu vì giọng quê, nên hiểu cảm giác",Negative,Neutral,Negative -> Neutral,nhap_nhang_trung_tinh,0.99909043,False,[],False,empathy,False
+Proposed,test,vne_01776,vẫn chưa hiểu thông điệp lắm,Neutral,Negative,Neutral -> Negative,phu_dinh_dao_chieu,0.99966824,False,[],False,confused,False
 Proposed,test,vne_02241,nhìu thằng con chửi bác bảo vệ chắc đó giờ k được ai dạy,Positive,Negative,Positive -> Negative,teencode_phuc_tap,0.99963236,True,"[""k→không""]",False,appreciation,True
-Proposed,test,vne_03655,"Đoạn này hơi nhanh, tôi xem chưa kịp",Neutral,Negative,Neutral -> Negative,other,0.8989587,False,[],False,statement,False
-Proposed,test,vne_02012,muốn xin slot học ké lớp này,Positive,Neutral,Positive -> Neutral,other,0.99121815,False,[],False,joke,False
-Proposed,test,vne_02055,Em nhận sâu🦋nhé,Positive,Neutral,Positive -> Neutral,other,0.9941255,False,[],False,flirty,False
-Proposed,test,vne_01334,Thời tiết Hà Nội đúng là drama queen,Negative,Positive,Negative -> Positive,other,0.99679595,False,[],False,humor,False
-Proposed,test,vne_01628,"tức ghê, sao mình nghĩ nhiều thế",Neutral,Negative,Neutral -> Negative,other,0.97875893,False,[],False,overthinking,False
-Proposed,test,vne_02564,thế xem sẽ có phạm pháp không,Positive,Neutral,Positive -> Neutral,other,0.68290716,False,[],False,appreciation,False
-Proposed,test,vne_02218,diễn mà như không diễn,Positive,Negative,Positive -> Negative,other,0.9995105,False,[],False,natural,False
-Proposed,test,vne_01775,mấy clip kiểu này hay mà hơi thiếu logic,Neutral,Negative,Neutral -> Negative,other,0.99957865,False,[],False,critique,False
+Proposed,test,vne_03655,"Đoạn này hơi nhanh, tôi xem chưa kịp",Neutral,Negative,Neutral -> Negative,phu_dinh_dao_chieu,0.8989587,False,[],False,statement,False
+Proposed,test,vne_02012,muốn xin slot học ké lớp này,Positive,Neutral,Positive -> Neutral,nhap_nhang_trung_tinh,0.99121815,False,[],False,joke,False
+Proposed,test,vne_02055,Em nhận sâu🦋nhé,Positive,Neutral,Positive -> Neutral,mia_mai_sarcasm,0.9941255,False,[],False,flirty,False
+Proposed,test,vne_01334,Thời tiết Hà Nội đúng là drama queen,Negative,Positive,Negative -> Positive,tieng_anh_slang,0.99679595,False,[],False,humor,False
+Proposed,test,vne_01628,"tức ghê, sao mình nghĩ nhiều thế",Neutral,Negative,Neutral -> Negative,cau_hoi_phan_van,0.97875893,False,[],False,overthinking,False
+Proposed,test,vne_02564,thế xem sẽ có phạm pháp không,Positive,Neutral,Positive -> Neutral,nhap_nhang_trung_tinh,0.68290716,False,[],False,appreciation,False
+Proposed,test,vne_02218,diễn mà như không diễn,Positive,Negative,Positive -> Negative,phu_dinh_kep,0.9995105,False,[],False,natural,False
+Proposed,test,vne_01775,mấy clip kiểu này hay mà hơi thiếu logic,Neutral,Negative,Neutral -> Negative,phu_dinh_dao_chieu|tieng_anh_slang,0.99957865,False,[],False,critique,False
 Proposed,test,vne_00491,23333 trung funny,Positive,Negative,Positive -> Negative,other,0.9939902,False,[],False,chinese_laugh,False
 Proposed,test,vne_04439,nghe muon tat am thanh,Negative,Neutral,Negative -> Neutral,mia_mai_sarcasm|ngu_canh_thieu,0.99666554,False,[],False,disappointment,False
 Proposed,test,vne_00510,ko ro,Neutral,Negative,Neutral -> Negative,ngu_canh_thieu,0.98349136,True,"[""ko→không""]",False,unclear,True
-Proposed,test,vne_01932,mấy cái clip vậy dễ bị bóp méo ý nghĩa,Neutral,Negative,Neutral -> Negative,other,0.9987143,False,[],False,distortion,False
+Proposed,test,vne_01932,mấy cái clip vậy dễ bị bóp méo ý nghĩa,Neutral,Negative,Neutral -> Negative,tieng_anh_slang,0.9987143,False,[],False,distortion,False
 Proposed,test,vne_02515,Check biển số xe là ra ngay,Positive,Negative,Positive -> Negative,mia_mai_sarcasm,0.98900187,False,[],False,appreciation,False
-Proposed,test,vne_02068,vô bệnh viện mà không muốn xuất viện,Positive,Negative,Positive -> Negative,other,0.9992483,False,[],False,teasing,False
-Proposed,test,vne_02026,"đẹp là một chuyện, học hành mới là chính nha mấy bạn",Neutral,Positive,Neutral -> Positive,other,0.9994567,False,[],False,reminder,False
-Proposed,test,vne_02028,lớp tui hồi xưa không ai trang điểm bao giờ,Neutral,Positive,Neutral -> Positive,other,0.9052529,False,[],False,contrast,False
-Proposed,test,vne_01772,cảm thấy hơi bị lú sau khi xem,Neutral,Negative,Neutral -> Negative,other,0.9996258,False,[],False,confusion,False
+Proposed,test,vne_02068,vô bệnh viện mà không muốn xuất viện,Positive,Negative,Positive -> Negative,phu_dinh_dao_chieu,0.9992483,False,[],False,teasing,False
+Proposed,test,vne_02026,"đẹp là một chuyện, học hành mới là chính nha mấy bạn",Neutral,Positive,Neutral -> Positive,nhap_nhang_trung_tinh,0.9994567,False,[],False,reminder,False
+Proposed,test,vne_02028,lớp tui hồi xưa không ai trang điểm bao giờ,Neutral,Positive,Neutral -> Positive,nhap_nhang_trung_tinh,0.9052529,False,[],False,contrast,False
+Proposed,test,vne_01772,cảm thấy hơi bị lú sau khi xem,Neutral,Negative,Neutral -> Negative,tieng_anh_slang,0.9996258,False,[],False,confusion,False
 Proposed,test,vne_04403,no dung lap di lap lai,Negative,Positive,Negative -> Positive,ngu_canh_thieu,0.9960407,False,[],False,criticism,False
-Proposed,test,vne_02633,chia sẻ thêm cách phòng tránh đi mọi người,Positive,Neutral,Positive -> Neutral,other,0.9994968,False,[],False,useful,False
-Proposed,test,vne_03677,Không liên quan lắm,Neutral,Negative,Neutral -> Negative,other,0.9995733,False,[],False,statement,False
-Proposed,test,vne_01990,xem clip mà tự dưng thấy thiếu năng lượng,Neutral,Negative,Neutral -> Negative,other,0.99766904,False,[],False,envy,False
+Proposed,test,vne_02633,chia sẻ thêm cách phòng tránh đi mọi người,Positive,Neutral,Positive -> Neutral,nhap_nhang_trung_tinh,0.9994968,False,[],False,useful,False
+Proposed,test,vne_03677,Không liên quan lắm,Neutral,Negative,Neutral -> Negative,phu_dinh_dao_chieu,0.9995733,False,[],False,statement,False
+Proposed,test,vne_01990,xem clip mà tự dưng thấy thiếu năng lượng,Neutral,Negative,Neutral -> Negative,tieng_anh_slang,0.99766904,False,[],False,envy,False
 Proposed,test,vne_01911,mỗi lần có chuyện này lại gây war hoài,Negative,Positive,Negative -> Positive,other,0.4354736,False,[],False,repetitive,False
 Proposed,test,vne_00531,no cap,Positive,Neutral,Positive -> Neutral,ngu_canh_thieu,0.99942917,False,[],False,truth,False
 Proposed,test,vne_01597,giỡn vậy chứ cap gì nghe thấm quá,Positive,Neutral,Positive -> Neutral,mia_mai_sarcasm,0.9985537,False,[],False,realization,False
-Proposed,test,vne_02524,Clip vui thôi đừng nghĩ nhiều,Positive,Neutral,Positive -> Neutral,other,0.99644923,False,[],False,appreciation,False
+Proposed,test,vne_02524,Clip vui thôi đừng nghĩ nhiều,Positive,Neutral,Positive -> Neutral,tieng_anh_slang,0.99644923,False,[],False,appreciation,False
 Proposed,teencode,vne_02282,số hưởng nhất VN:)),Positive,Negative,Positive -> Negative,mia_mai_sarcasm,0.99931645,True,"[""vn→việt nam""]",False,appreciation,True
 Proposed,teencode,vne_02241,nhìu thằng con chửi bác bảo vệ chắc đó giờ k được ai dạy,Positive,Negative,Positive -> Negative,teencode_phuc_tap,0.99963236,True,"[""k→không""]",False,appreciation,True
 Proposed,teencode,vne_00510,ko ro,Neutral,Negative,Neutral -> Negative,ngu_canh_thieu,0.98349124,True,"[""ko→không""]",False,unclear,True

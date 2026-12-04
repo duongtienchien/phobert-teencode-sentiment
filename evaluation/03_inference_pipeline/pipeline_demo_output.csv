@@ -1,11 +1,11 @@
 ﻿input_raw,step1_normalized,step1_replacements,step2_segmented,step3_label_id,step3_label_name,step3_confidence,pipeline_ok
-ko thik cai nay chut nao het,không thích cai nay chut nao het,"[('ko', 'không'), ('thik', 'thích')]",không thích cai nay chut nao het,,PENDING (can GPU),,False
-"bai nay hay that su, cam on ban nhieu lam","bai nay hay that su , cam on ban nhieu lam",[],"bai nay hay that su , cam on ban nhieu lam",,PENDING (can GPU),,False
-"binh thuong thoi, khong co gi dac biet","binh thuong thoi , khong co gi dac biết","[('biet', 'biết')]","binh thuong thoi , khong co gi dac biết",,PENDING (can GPU),,False
-may co biet cai do nhin nham ra sao ko?,may co biết cai do nhin nham ra sao không ?,"[('biet', 'biết'), ('ko', 'không')]",may co biết cai do nhin nham ra sao không ?,,PENDING (can GPU),,False
-"tui lam het roi, dc roi nhe","tui lam het roi , được roi nhe","[('dc', 'được')]","tui lam het roi , được roi_nhe",,PENDING (can GPU),,False
-"reaction cho co, chang co tam gi het","reaction cho co , chang co tam gi het",[],"reaction cho co , chang co tam gi het",,PENDING (can GPU),,False
-"san pham ok lam, giao hang nhanh, se mua lai","san pham ok lam , giao hang nhanh , se mua lai",[],"san pham ok lam , giao hang nhanh , se mua lai",,PENDING (can GPU),,False
-"chat luong te qua, that vong","chat luong te qua , that vong",[],"chat luong te qua , that vong",,PENDING (can GPU),,False
-"mk thay cung duoc, khong qua tot cung khong qua xau","mình thay cung duoc , khong qua tot cung khong qua xau","[('mk', 'mình')]","mình thay cung duoc , khong qua tot cung khong qua xau",,PENDING (can GPU),,False
-slow burn,slow burn,[],slow burn,,PENDING (can GPU),,False
+ko thik cai nay chut nao het,không thích cai nay chut nao het,"[('ko', 'không'), ('thik', 'thích')]",không thích cai nay chut nao het,0,Negative (Tieu cuc),0.9996383190155029,True
+"bai nay hay that su, cam on ban nhieu lam","bai nay hay that su , cam on ban nhieu lam",[],"bai nay hay that su , cam on ban nhieu lam",2,Positive (Tich cuc),0.9994465708732605,True
+"binh thuong thoi, khong co gi dac biet","binh thuong thoi , khong co gi dac biết","[('biet', 'biết')]","binh thuong thoi , khong co gi dac biết",0,Negative (Tieu cuc),0.5513534545898438,True
+may co biet cai do nhin nham ra sao ko?,may co biết cai do nhin nham ra sao không ?,"[('biet', 'biết'), ('ko', 'không')]",may co biết cai do nhin nham ra sao không ?,0,Negative (Tieu cuc),0.9996776580810547,True
+"tui lam het roi, dc roi nhe","tui lam het roi , được roi nhe","[('dc', 'được')]","tui lam het roi , được roi_nhe",1,Neutral (Trung tinh),0.999370276927948,True
+"reaction cho co, chang co tam gi het","reaction cho co , chang co tam gi het",[],"reaction cho co , chang co tam gi het",0,Negative (Tieu cuc),0.9996071457862854,True
+"san pham ok lam, giao hang nhanh, se mua lai","san pham ok lam , giao hang nhanh , se mua lai",[],"san pham ok lam , giao hang nhanh , se mua lai",1,Neutral (Trung tinh),0.8917895555496216,True
+"chat luong te qua, that vong","chat luong te qua , that vong",[],"chat luong te qua , that vong",0,Negative (Tieu cuc),0.5403607487678528,True
+"mk thay cung duoc, khong qua tot cung khong qua xau","mình thay cung duoc , khong qua tot cung khong qua xau","[('mk', 'mình')]","mình thay cung duoc , khong qua tot cung khong qua xau",2,Positive (Tich cuc),0.9627010226249695,True
+slow burn,slow burn,[],slow burn,0,Negative (Tieu cuc),0.9989134073257446,True

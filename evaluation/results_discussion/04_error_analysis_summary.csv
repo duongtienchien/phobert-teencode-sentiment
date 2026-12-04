@@ -1,5 +1,5 @@
-﻿model,test_set,n_total,n_errors,error_rate_%,n_teencode_missed,n_ngu_canh_thieu,n_other,n_mia_mai_sarcasm,n_teencode_phuc_tap
-Baseline,test,448,53,11.83,0,9,36.0,6,3
-Baseline,teencode,56,5,8.93,0,3,,1,1
-Proposed,test,448,57,12.72,0,7,42.0,6,3
-Proposed,teencode,56,3,5.36,0,1,,1,1
+﻿model,test_set,n_total,n_errors,error_rate_%,n_teencode_missed,n_ngu_canh_thieu,n_phu_dinh_dao_chieu,n_tieng_anh_slang,n_nhap_nhang_trung_tinh,n_mia_mai_sarcasm,n_cau_hoi_phan_van,n_other,n_teencode_phuc_tap,n_phu_dinh_kep
+Baseline,test,448,53,11.83,0,9,9.0,10.0,9.0,11,6.0,2.0,3,1.0
+Baseline,teencode,56,5,8.93,0,3,,,,1,,,1,
+Proposed,test,448,57,12.72,0,7,8.0,9.0,13.0,11,4.0,6.0,3,1.0
+Proposed,teencode,56,3,5.36,0,1,,,,1,,,1,
