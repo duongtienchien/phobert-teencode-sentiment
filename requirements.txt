@@ -1,0 +1,21 @@
+# Dữ liệu và tiền xử lý
+pandas
+numpy
+pyvi
+wordfreq
+lingua-language-detector
+# Huấn luyện và đánh giá
+torch
+transformers
+scikit-learn
+scipy
+# Biểu đồ và dashboard
+matplotlib
+seaborn
+plotly
+kaleido
+wordcloud
+umap-learn
+streamlit
+# Kiểm thử
+pytest
