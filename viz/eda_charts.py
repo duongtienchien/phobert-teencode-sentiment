@@ -267,9 +267,14 @@ def fig_writing_style(df):
 # ----------------------------------------------------------------------------
 # 2. Đối sánh trước - sau chuẩn hóa
 # ----------------------------------------------------------------------------
+# Từ chuẩn hóa thô tục: vẫn được module xử lý và tính vào tổng, nhưng không hiển thị trên biểu đồ
+PROFANE_TOKENS = {"lồn", "địt", "cặc", "buồi", "đéo", "đụ", "vãi", "vcl", "vl", "vkl", "đm", "đmm", "dcm", "đcm", "cmm", "clmm", "wtf", "fuck"}
+PROFANE = {"vãi cả lồn", "vãi lồn", "địt mẹ", "con mẹ mày", "địt con mẹ", "cái lồn mẹ mày", "what the fuck"}
+
+
 def fig_top_teencode(hits, n=20):
-    """Các teencode được module thay nhiều nhất và từ chuẩn tương ứng."""
-    items = hits.most_common(n)[::-1]
+    """Các teencode được module thay nhiều nhất và từ chuẩn tương ứng (ẩn từ thô tục)."""
+    items = [(k, v) for k, v in hits.most_common() if k[1] not in PROFANE][:n][::-1]
     fig = go.Figure(go.Bar(
         y=[f"{old}  →  {new}" for (old, new), _ in items], x=[v for _, v in items], orientation="h",
         marker=dict(color=VERSION_COLORS["Chuẩn hóa"], cornerradius=4),
@@ -279,7 +284,7 @@ def fig_top_teencode(hits, n=20):
     fig.update_xaxes(title="Số lần được module thay thế")
     total = sum(hits.values())
     return style(fig, f"{n} teencode được chuẩn hóa nhiều nhất",
-                 f"Module đã thay tổng cộng {total} lần, gồm {len(hits)} dạng teencode khác nhau",
+                 f"Module đã thay tổng cộng {total} lần, gồm {len(hits)} dạng teencode khác nhau (không hiển thị các từ thô tục)",
                  height=620)
 
 
@@ -320,13 +325,13 @@ def fig_word_shift(df, n=12):
 
 def fig_missed_teencode(missed, still, examples, tdict, n=15):
     """Teencode dính dấu câu: module v1 bỏ sót bao nhiêu, module hiện tại còn sót bao nhiêu."""
-    items = missed.most_common(n)[::-1]
     mapping = dict(tdict)
     try:  # dùng các mục từ điển đã sửa ở module v2 (vd lol -> cười thay vì ánh xạ sai của v1)
         from teencode_normalizer import DICT_FIXES
         mapping.update(DICT_FIXES)
     except ImportError:
         pass
+    items = [(k, v) for k, v in missed.most_common() if mapping.get(k) not in PROFANE][:n][::-1]
     labels = [f"{examples[k]}  ({k} → {mapping[k]})" for k, _ in items]
     series = [("Module v1 bỏ sót", [v for _, v in items], VERSION_COLORS["Gốc"])]
     if sum(still.values()) > 0:
@@ -340,7 +345,7 @@ def fig_missed_teencode(missed, still, examples, tdict, n=15):
     fig.update_xaxes(title="Số lần bị bỏ sót")
     a, b = sum(missed.values()), sum(still.values())
     return style(fig, f"Teencode dính dấu câu: v1 bỏ sót {a} lần, v2 còn sót {b}",
-                 "Ví dụ \"vcl,\" không khớp \"vcl\" vì module v1 tách từ theo dấu cách; v2 tách dấu câu trước khi tra từ điển",
+                 "Ví dụ \"fb?\" không khớp \"fb\" vì module v1 tách từ theo dấu cách; v2 tách dấu câu trước khi tra từ điển (không hiển thị các từ thô tục)",
                  height=600)
 
 
@@ -361,7 +366,9 @@ def wordcloud_grid(df, path):
     fig, axes = plt.subplots(2, 3, figsize=(15, 8), facecolor=SURFACE)
     for r, (col, vname) in enumerate([("text_raw_segmented", "Gốc"), ("text_normalized_segmented", "Chuẩn hóa")]):
         for c, lab in enumerate(labs):
-            freqs = dict(top_words(df.loc[df["label_name"] == lab, col], 120))
+            freqs = {w: v for w, v in top_words(df.loc[df["label_name"] == lab, col], 150)
+                     if not set(w.lower().split("_")) & PROFANE_TOKENS}
+            freqs = dict(sorted(freqs.items(), key=lambda x: -x[1])[:120])
             color = LABEL_COLORS[lab]
             wc = WordCloud(width=600, height=380, background_color=SURFACE, font_path=font,
                            color_func=lambda *a, **k: color, prefer_horizontal=0.95,
